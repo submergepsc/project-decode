@@ -94,7 +94,8 @@ export function WorldMap({ lang, nodes, current, onOpen }: WorldMapProps) {
   const start = isMetroId(current) && canPass(current) ? current : 'P16'
   const west = canPass('P20')
   const east = canPass('P25')
-  const script = done(map.get('P25')?.status) ? 3 : east ? 2 : west ? 1 : 0
+  // The playtest can reveal the whole map; Relay still speaks only to completed story checkpoints.
+  const script = !done(map.get('P16')?.status) ? 0 : !done(map.get('P20')?.status) ? 1 : !done(map.get('P25')?.status) ? 2 : 3
   const restored = metroIds.filter(id => isMain(id) && done(map.get(id)?.status)).length
   const preview = map.get(inspect ?? '')
   const tram = transit?.point ?? coordinates[start]
@@ -193,7 +194,7 @@ export function WorldMap({ lang, nodes, current, onOpen }: WorldMapProps) {
             <span>{copy.start}</span>}
       </div>
       <div className="metro-world__meters">
-        <span className="metro-world__scan">{copy.scan} <b>{1 + Number(west) + Number(east)} / 3</b></span>
+        <span className="metro-world__scan">{copy.scan} <b>{1 + Math.min(script, 2)} / 3</b></span>
         <span>{copy.rounds} <b>{restored} / 3</b></span>
       </div>
     </div>

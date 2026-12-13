@@ -87,9 +87,11 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
   const next=story.find(id=>!run.tracks[id]?.best)
   const fullEdition = others.length===3
   const following = fullEdition ? others.find(c=>c.route.sector>sector) : undefined
+  // The standalone playtest frees travel without changing tracks, rewards or the official unlock rules.
+  const canEnter = (id:string) => trial ? Object.hasOwn(run.tracks,id) : unlocked(run,id,route)
   const rawNodes = devices.map(item=>({
     id:item.id, title:l(item.title), required:story.includes(item.id),
-    status:run.tracks[item.id]!.best ?? (unlocked(run,item.id,route)? 'open' as const : 'locked' as const),
+    status:run.tracks[item.id]!.best ?? (canEnter(item.id)? 'open' as const : 'locked' as const),
   }))
 
   useEffect(()=>{ document.documentElement.lang = zh?'zh-CN':'en' },[zh])
@@ -125,7 +127,7 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
     if (updated!==track) saveRun(update(run,updated))
   }
   function enter(id:string) {
-    if (!unlocked(run,id,route)) return
+    if (!canEnter(id)) return
     playCue('open'); report(null); setPage('device')
     if (run.current!==id) saveRun({...run,current:id})
   }
@@ -135,8 +137,7 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
   }
   function ending(){if(!next){playCue('finale');setPage('ending')}}
   function submit(value:string,result:Completion='solved') {
-    if (track.result || (result==='assisted' && (track.hints!==6 || trial?.direct)) ||
-      (!trial?.direct && !unlocked(run,d.id,route))) return
+    if (track.result || !canEnter(d.id) || (result==='assisted' && (track.hints!==6 || trial?.direct))) return
     const checked=verify(d.id,value)
     if (checked!==true){report(checked);playCue('error');return}
     const final=d.solvedDraft?.(value)??value
@@ -205,6 +206,7 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
       onClose={()=>pick(false)} onJump={id=>{pick(false);disableAudio();trial.jump(id,lang)}}/>}
     {message && <div role="alert" className="dc-banner">{l(message)} <button onClick={()=>notify(null)} aria-label={t('关闭','Close')}>×</button></div>}
     {page==='map' && <main className="dc-map-layout" data-guide-map={guide?sector:undefined}>
+      {trial && <p className="dc-playtest-pan">{t('左右滑动地图，点亮起的节点即可进入。','Swipe to explore the map, then tap any node.')}</p>}
       <WorldMap lang={lang} nodes={rawNodes} current={run.current} onOpen={enter} />
       <aside className="dc-rail">
         <div className="dc-label"><i/> RELAY　/　{code.slice(1)}</div>
@@ -212,8 +214,8 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
         <p className="dc-narrative">{l(config.line(next))}</p>
         <div className="dc-row"><b>{t('主线信号','Main signal')}</b><small>{story.filter(id=>run.tracks[id]!.best).length} / {story.length}</small></div>
         <div className="dc-chain">{story.map(id=>
-          <button key={id} disabled={!unlocked(run,id,route)} data-stage={run.tracks[id]!.best??(id===next?'next':'later')} onClick={()=>enter(id)}>
-            <span>{id}</span> {l(get(id).title)} <b>{run.tracks[id]!.best==='solved'?'✓':run.tracks[id]!.best?'≈':id===next?'→':'·'}</b>
+          <button key={id} disabled={!canEnter(id)} data-stage={run.tracks[id]!.best??(id===next?'next':'later')} onClick={()=>enter(id)}>
+            <span>{id}</span> {l(get(id).title)} <b>{run.tracks[id]!.best==='solved'?'✓':run.tracks[id]!.best?'≈':id===next||trial?'→':'·'}</b>
           </button>)}</div>
         <button className="dc-action dc-wide" data-next={next} data-ending={next?undefined:true} onClick={goNext}>
           {next ? (next===story[0] ? l(config.enterLabel):t('继续主线','Continue')+' · '+next) : l(config.endingLabel)}　→

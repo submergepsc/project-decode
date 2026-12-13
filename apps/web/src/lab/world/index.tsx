@@ -92,7 +92,8 @@ export function WorldMap({ lang, nodes, current, onOpen }: WorldMapProps) {
   const start = isLabId(current) && canPass(current) ? current : 'P26'
   const west = canPass('P30')
   const east = canPass('P35')
-  const script = cleared(map.get('P35')?.status) ? 3 : east ? 2 : west ? 1 : 0
+  // The playtest can reveal the whole map; Relay still speaks only to completed story checkpoints.
+  const script = !cleared(map.get('P26')?.status) ? 0 : !cleared(map.get('P30')?.status) ? 1 : !cleared(map.get('P35')?.status) ? 2 : 3
   const restored = labIds.filter(id => isMain(id) && cleared(map.get(id)?.status)).length
   const preview = map.get(inspect ?? '')
   const marker = transit?.point ?? coordinates[start]
@@ -183,7 +184,7 @@ export function WorldMap({ lang, nodes, current, onOpen }: WorldMapProps) {
             <span>{copy.select}</span>}
       </div>
       <div className="lab-world__meters">
-        <span className="lab-world__scan">{copy.scan} <b>{1 + Number(west) + Number(east)} / 3</b></span>
+        <span className="lab-world__scan">{copy.scan} <b>{1 + Math.min(script, 2)} / 3</b></span>
         <span>{copy.rounds} <b>{restored} / 3</b></span>
       </div>
     </div>

@@ -17,3 +17,17 @@
 .dc-playtest-devices b {color:var(--dc-a);font:700 12px var(--dc-mono)}
 @media(max-width:1280px){[data-playtest]>.dc-bar {gap:7px}[data-playtest]>.dc-bar .dc-brand {margin-right:3px}[data-playtest] .dc-chapter {padding-inline:8px;gap:5px}}
 @media(max-width:600px){.dc-playtest-groups {grid-template-columns:minmax(0,1fr)}}
+[data-playtest] .dc-chain [data-stage=later] {color:#c5dce7;border-color:var(--dc-line)}
+[data-playtest] .dc-chain [data-stage=later]:hover {border-color:var(--dc-a)}
+.dc-playtest-pan {display:none}
+@media(max-width:900px){
+  [data-edition=playtest] body {min-width:0}
+  [data-playtest]>.dc-bar {height:auto;min-height:58px;flex-wrap:wrap;padding-block:8px}
+  [data-playtest]>.dc-bar .dc-tally {margin-inline-start:0}
+  [data-playtest] .dc-trial-label {white-space:normal}
+  [data-playtest] .dc-map-layout {grid-template-columns:minmax(0,1fr);gap:10px}
+  [data-playtest] .dc-map-layout>section {min-width:0;overflow-x:auto}
+  [data-playtest] .dc-map-layout :is(.world-stage,.metro-world__stage,.lab-world__stage,.zero-world__stage) {min-inline-size:580px}
+  .dc-playtest-pan {display:block;margin:0;color:var(--dc-dim);font-size:13px}
+  [data-playtest] .dc-device-title>div {min-width:0;overflow-wrap:anywhere}
+}
