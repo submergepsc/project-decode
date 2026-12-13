@@ -90,7 +90,9 @@ export type PipeCard = (typeof pipeCards)[number]
 export const pipeSlots = 5
 export const pipeWitness: readonly PipeCard[] = ['positive', 'even', 'unique', 'ascending', 'first2']
 export const pipeCases: readonly (readonly number[])[] = [
-  [8, 2, 4, 1, 2, -6, 0], [12, 6, -2, 9, 4, 4, 2], [7, 3, -6, 0, 8], [5, -2, -8, 0], [4, 4, 8, 2, 0],
+  [8, 2, 4, 1, 4, -6, 0], [12, 6, -2, 9, 4, 4, 2], [7, 3, -6, 0, 8], [5, -2, -8, 0], [4, 4, 8, 2, 0],
+  // Only 06 repeats the qualifying minimum. Dropping the first item removes 10 (or 0 if sorted), not a 6.
+  [10, 6, 6, 0],
 ]
 
 const operations: Record<PipeCard, (input: readonly number[]) => readonly number[]> = {

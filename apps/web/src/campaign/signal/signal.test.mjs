@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import {
   checkHamming, checkPipe, checkRelay, checkRgb, flipHamming, hammingChecks,
   hammingFrames, inspectRelay, parseHammingDraft, parsePipeDraft,
-  parseRelayDraft, parseRgbDraft, pipeCards, relayEdges, rgbPixels, rgbWord,
+  parseRelayDraft, parseRgbDraft, pipeCards, pipeCases, relayEdges, rgbPixels, rgbWord,
   signalRules, targetPipe, tracePipe,
 } from './rules.ts'
 
@@ -67,6 +67,20 @@ test('P14: sorting, filtering, deduplication and truncation compose without muta
   assert.deepEqual(checkPipe(['first2','positive','even','unique','ascending']), { ok: false, badCase: 0 })
   assert.deepEqual(checkPipe(['positive','even','unique','descending','first2']), { ok: false, badCase: 0 })
   assert.deepEqual(checkPipe(['outside-card']), { ok: false, badCase: -1 })
+})
+
+test('P14: trimming before deduplication passes 01–05 but loses the second distinct reading on 06', () => {
+  const lateUnique = ['positive', 'even', 'ascending', 'first2', 'unique']
+  const earlier = pipeCases.slice(0, 5)
+  assert.deepEqual(earlier.map(targetPipe), [[2, 4], [2, 4], [8], [], [2, 4]])
+  for (const input of earlier) assert.deepEqual(tracePipe(lateUnique, input).at(-1), targetPipe(input))
+
+  const repeatedMinimum = pipeCases[5]
+  assert.deepEqual(tracePipe(lateUnique, repeatedMinimum).slice(-2), [[6, 6], [6]])
+  assert.deepEqual(targetPipe(repeatedMinimum), [6, 10])
+  assert.deepEqual(checkPipe(lateUnique), { ok: false, badCase: 5 })
+  assert.match(signalRules.P14.check(lateUnique.join('|'))[1], /batch 06/)
+  assert.equal(signalRules.P14.check('positive|even|ascending|unique|first2'), true)
 })
 
 test('P14: all accepted public-calibration plans independently pass a finite adversarial corpus', () => {

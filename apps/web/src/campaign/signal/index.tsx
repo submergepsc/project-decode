@@ -3,7 +3,7 @@ import type { Device, PanelProps } from '../device'
 import {
   channelPulse, flipHamming, hammingChecks, hammingFrames, hammingGroups,
   inspectRelay, parseHammingDraft, parsePipeDraft, parseRelayDraft, parseRgbDraft,
-  pipeCards, pipeCases, pipeSlots, relayEdges, rgbChannels, rgbPixels, signalRules,
+  pipeCases, pipeSlots, relayEdges, rgbChannels, rgbPixels, signalRules,
   targetPipe, tracePipe,
 } from './rules'
 import type { PipeCard, RelayNode, SignalPair } from './rules'
@@ -194,16 +194,18 @@ function RelayPanel({ lang, draft, setDraft, disabled }: PanelProps) {
   </section>
 }
 
+// Keep the palette stable in both languages without exposing the rules' solution-first order.
 const pipeLabels: Record<PipeCard, SignalPair> = {
-  positive: ['保留正数', 'Keep positive'],
-  even: ['保留偶数', 'Keep even'],
-  unique: ['去除重复', 'Remove duplicates'],
-  ascending: ['数字升序', 'Sort ascending'],
-  first2: ['取前两项', 'Take first two'],
   descending: ['数字降序', 'Sort descending'],
+  unique: ['去除重复', 'Remove duplicates'],
+  first2: ['取前两项', 'Take first two'],
   abs: ['转为绝对值', 'Absolute values'],
+  positive: ['保留正数', 'Keep positive'],
+  ascending: ['数字升序', 'Sort ascending'],
   dropFirst: ['移除首项', 'Drop first'],
+  even: ['保留偶数', 'Keep even'],
 }
+const pipePalette = Object.keys(pipeLabels) as PipeCard[]
 
 function PipePanel({ lang, draft, setDraft, disabled }: PanelProps) {
   const [sample, selectSample] = useState(0)
@@ -226,7 +228,7 @@ function PipePanel({ lang, draft, setDraft, disabled }: PanelProps) {
       <span className="signal-code">{cards.length} / {pipeSlots}</span>
     </div>
     <div className="signal-pipe-palette">
-      {pipeCards.map(card => <button type="button" key={card} className="signal-btn" data-pipe-card={card}
+      {pipePalette.map(card => <button type="button" key={card} className="signal-btn" data-pipe-card={card}
         disabled={disabled || cards.includes(card) || cards.length >= pipeSlots}
         onClick={() => setDraft([...cards, card].join('|'))}>{t(lang, pipeLabels[card])}</button>)}
     </div>
@@ -329,11 +331,11 @@ export const devices: Device[] = [
     hints: [
       ['切换批次，观察较小的数是否会因过早截取而丢失。', 'Switch batches. Watch for small readings lost by trimming too early.'],
       ['0 是偶数，但不是正数。负偶数也不能进入输出。', 'Zero is even, but not positive. Negative evens are also excluded.'],
-      ['如果输入出现两次 2，结果仍只能保留一次 2。', 'If 2 occurs twice, it should still appear only once in the output.'],
+      ['如果输入出现两次 6，结果仍只能保留一次 6。', 'If 6 occurs twice, it should still appear only once in the output.'],
       ['先找合格值、去重、排好顺序，再截取前两项。', 'Filter, deduplicate, and sort before trimming to two values.'],
       ['先筛正数还是先筛偶数并不重要。把截取卡移到末尾试试。', 'The positive and even filters can be swapped. Try keeping the trim card last.'],
       ['保留正数 → 保留偶数 → 去重 → 数字升序 → 取前两项。', 'Keep positive → Keep even → Remove duplicates → Sort ascending → Take first two.'],
     ],
-    archive: ['五批数据校准通过。新流水线可以接管温控读数。', 'Five batches calibrated. The new pipeline can take over temperature readings.'],
+    archive: ['全部批次校准通过。新流水线可以接管温控读数。', 'Every batch calibrated. The new pipeline can take over temperature readings.'],
   },
 ]

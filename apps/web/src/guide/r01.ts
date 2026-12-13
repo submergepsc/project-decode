@@ -93,8 +93,8 @@ export const r01 = {
   P14: {
     goal: ['温控台的双槽被重复读数占满了。重排流水线，每批只留最小的两个不同正偶数。', 'Duplicates jammed both temperature slots. Rewire the line to keep the two smallest distinct positive even readings per batch.'],
     controls: ['点卡入槽，最多五张，每张限用一次。按槽序执行；↑↓ 调序，× 移除。点批次看各步输出，再点「验证」。', 'Click to load up to five cards, once each. Slots run in order. Use ↑↓ to move or × to remove. Click a batch to inspect each step, then Verify.'],
-    pass: ['同一条流水线要让五批读数都按目标升序输出。不足两种时全部保留，没有就留空。', 'One line must match all five targets in ascending order. Keep a single qualifying value if only one exists, or return nothing if none qualify.'],
-    concept: ['《数据库系统》· 查询优化 ×《编译原理》· 等价变换。卡片像执行计划里的算子。调换顺序前要确认结果不变。这里只回放五批数据；真实优化得对所有合法输入都成立。', 'Database Systems · Query optimization × Compilers · Equivalent transformations. Cards act like operators in a query plan. This console checks five batches. A real optimizer must preserve the result on every valid input when it reorders operations.'],
+    pass: ['同一条流水线要让每批读数都按目标升序输出。不足两种时全部保留，没有就留空。', 'One line must match every target in ascending order. Keep a single qualifying value if only one exists, or return nothing if none qualify.'],
+    concept: ['《数据库系统》· 查询优化 ×《编译原理》· 等价变换。处理卡像查询算子。切换批次，沿槽位追踪输出。真实优化要在所有合法输入上保持结果不变。', 'Databases × Compilers · Query operators can change results when reordered. Switch batches and trace each slot. Real optimizers must preserve results on all valid inputs.'],
     example: ['试送 −9、5。先取绝对值再保留正数，会留下 9、5。把两张卡对调，就只剩 5。原来负号一旦被抹掉，后面的卡再也看不见它。', 'Send in −9 and 5. Take absolute values and then keep positives: 9 and 5 survive. Swap the cards and only 5 survives. Once the minus sign is gone, a later card cannot see it.'],
   },
   P15: {
