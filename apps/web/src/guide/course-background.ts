@@ -1,0 +1,75 @@
+import type { Pair } from '../campaign/device'
+
+export const subject: Readonly<Partial<Record<string,Pair>>> = {
+  P01: ["数据通信·偶校验","Data communications · even parity"],
+  P02: ["计算机网络·成帧与校验和","Networks · framing and checksums"],
+  P03: ["离散数学·图邻域与布尔翻转","Discrete math · graph neighbourhoods and Boolean flips"],
+  P04: ["数字逻辑·异或与与门","Digital logic · XOR and AND gates"],
+  P05: ["数字逻辑·二进制编码与异或","Digital logic · binary encoding and XOR"],
+  P06: ["操作系统·连续分配与外部碎片","Operating systems · contiguous allocation and external fragmentation"],
+  P07: ["操作系统·LRU 缓存替换","Operating systems · LRU replacement"],
+  P08: ["计算机网络·字节序号与重组","Networks · byte sequence numbers and reassembly"],
+  P09: ["数据结构·图上的离散移动","Data structures · graph moves"],
+  P10: ["数据表示·集合交集与 ASCII","Data representation · set intersection and ASCII"],
+  P11: ["编码理论·汉明码","Coding theory · Hamming codes"],
+  P12: ["数据库系统·等值连接与有效期","Databases · equijoins and effective dates"],
+  P13: ["编译原理·有限状态自动机","Compilers · finite automata"],
+  P14: ["数据流·流水线复合","Data flow · pipeline composition"],
+  P15: ["数据表示·净荷与索引","Data representation · payloads and indexing"],
+  P16: ["算法设计·依赖图与拓扑排序","Algorithms · dependency graphs and topological order"],
+  P17: ["操作系统·连续分配与分页","Operating systems · contiguous allocation and paging"],
+  P18: ["数据结构·有向图可达性","Data structures · reachability in directed graphs"],
+  P19: ["操作系统·安全序列与死锁避免","Operating systems · safe sequences and deadlock avoidance"],
+  P20: ["数字逻辑·七段数码管译码","Digital logic · seven-segment decoding"],
+  P21: ["算法设计·带权有向图","Algorithms · weighted directed graphs"],
+  P22: ["数据结构·栈与后进先出","Data structures · stacks and LIFO"],
+  P23: ["操作系统·并行调度与队列","Operating systems · parallel scheduling and queues"],
+  P24: ["离散数学·置换和操作顺序","Discrete math · permutations and operation order"],
+  P25: ["计算机体系结构·共享总线与排队","Computer architecture · shared buses and queues"],
+  P26: ["计算机网络·CIDR 与最长前缀匹配","Networks · CIDR and longest-prefix matching"],
+  P27: ["信号处理·采样与频率","Signal processing · sampling and frequency"],
+  P28: ["编译原理·词法分析与最长匹配","Compilers · lexical analysis and maximal munch"],
+  P29: ["编译原理·上下文无关文法与栈","Compilers · context-free grammars and stacks"],
+  P30: ["编译原理·语法树、类型与中间代码","Compilers · syntax trees, types, and IR"],
+  P31: ["数据库系统·事务、锁与回滚","Databases · transactions, locks, and rollback"],
+  P32: ["机器学习·K 近邻与曼哈顿距离","Machine learning · k-nearest neighbours and Manhattan distance"],
+  P33: ["离散数学·周期与同余","Discrete math · periods and congruences"],
+  P34: ["数据压缩·游程编码与前缀码","Compression · run-length encoding and prefix codes"],
+  P35: ["数据库系统 × 信号处理·有效期连接与聚合","Databases × signal processing · temporal joins and aggregates"],
+  P36: ["系统工程·依赖恢复与校验","Systems engineering · dependency recovery and verification"],
+  P37: ["算法设计·游程约束与网格推理","Algorithms · run constraints and grid inference"],
+  P38: ["计算机网络 × 数据结构·FIFO 队列与分支","Networks × data structures · FIFO queues and branching"],
+  P39: ["编译原理·带寄存器的有限状态机","Compilers · finite state machines with registers"],
+  P40: ["数据完整性·位置加权校验","Data integrity · position-weighted checksums"],
+}
+
+export const background: Readonly<Partial<Record<string,Pair>>> = {
+  P12: [
+    '数据库里的事实往往散在几张表，靠共享编号拼成一条记录。等值连接检查两边的键是否相等；生效区间再筛掉虽同键、却不是当时有效的记录。交班时刻用左闭右开的区间，让旧班和新班不抢同一秒。',
+    'A database often stores one fact across several tables. Equijoins match shared keys; a time-range filter then excludes matching rows that were not valid at the event time. Half-open intervals assign a shift boundary to exactly one shift.',
+  ],
+  P28: [
+    '编译器先由词法分析器把字符流变成记号流。扫描器通常用正则规则识别记号，并先吃掉符合规则的最长一段；只有长度相同才按规则优先级决胜。因此保留字可以输给一个更长的标识符。',
+    'A compiler first turns characters into a token stream. Lexers often use regular patterns and consume the longest match before using rule priority to break ties. A keyword can therefore lose to a longer identifier.',
+  ],
+  P29: [
+    '成对括号属于可递归嵌套的结构：先打开的层要等里层合上才能合上。语法分析用栈记录还没完成的层。只统计左右括号总数不够，还要检查每一步有没有提前关闭。',
+    'Balanced brackets can nest recursively: an outer level cannot close until its inner levels close. A parser stack keeps track of unfinished levels. Equal totals alone are not enough; an early unmatched close still makes the sequence invalid.',
+  ],
+  P30: [
+    '词法分析认出记号，语法分析决定结构，类型检查确认操作适用于这些值。中间表示把结构拆成可以单独检查和改写的小步骤；这里用精简卡片版，不等同于某个真实编译器的完整流水线。',
+    'Lexing recognizes tokens, parsing determines structure, and type checking verifies that operations apply to their operands. An intermediate representation lowers the structure into steps that can be checked or rewritten. This console is a simplified model, not a full production compiler.',
+  ],
+  P31: [
+    '事务把多次修改视为一个单位。回滚撤销未提交的改动，隔离则约束并发操作能观察到什么。这里用显式锁和暂写区展示两者的作用；真实数据库还可能用多版本保存一致视图。',
+    'A transaction treats several writes as one unit. Rollback discards uncommitted changes; isolation limits what concurrent operations can observe. This model uses explicit locks and staged writes; real databases may instead keep multiple versions for consistent reads.',
+  ],
+  P35: [
+    '审计核对不能只比最终数字。先把各来源的时间对齐，再按设备、端口和生效时段连接记录；均值与极差是对匹配观测的聚合，不能替代来源核验。',
+    'An audit cannot match only final numbers. Align timestamps before joining rows by device, port, and effective interval. The mean and range summarize matching observations; neither substitutes for checking provenance.',
+  ],
+  P26: [
+    '路由器通常不会给每台机器各存一条路由，而是用 CIDR 前缀把目的地址归成一组。IPv4 里 /n 表示前 n 位固定，剩下 32−n 位可以变化。若一条区域通道和一条更具体的本地通道同时覆盖目的地，路由器选前缀更长的那条。这里的转发台只模拟查表，不会发出真实流量。',
+    'Rather than store a route for every machine, routers group destinations under CIDR prefixes. In IPv4, /n fixes the first n bits; the remaining 32−n bits vary. If both a broad regional route and a narrower local route match, the router uses the longer prefix. This console simulates lookups without sending traffic.',
+  ],
+}

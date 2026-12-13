@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { Language } from '../campaign/device'
 import type { Route } from '../campaign/engine/run'
 import { active, chain, logs, notes, target, times, trace } from './data'
+import { subject, background } from './course-background'
 import './kit.css'
 
 type Locale = {lang:Language}
@@ -111,6 +112,8 @@ function Clock({lang}:Locale){
 function Lesson({lang,id,title}:Locale&{id:string;title:string}){
   const t=local(lang), idx=lang==='zh'?0:1
   const note=notes[id]!
+  const course=subject[id]
+  const description=background[id]??note.concept
   const [open,toggle]=useState(true)
   const lesson=useRef<HTMLDialogElement>(null)
   const [visit,restart]=useState(0)
@@ -122,6 +125,10 @@ function Lesson({lang,id,title}:Locale&{id:string;title:string}){
       <button className="gd-read" data-learn onClick={()=>{restart(n=>n+1);lesson.current?.showModal()}}>
         {t('相关知识与小例子','Basics & example')} <small>{t('免费','Free')}</small> ↗
       </button>
+    </div>
+    <div className="gd-course" data-course-background>
+      <h3>{t('学科背景','Course background')}{course&&<strong data-course-subject>{course[idx]}</strong>}</h3>
+      <p>{description[idx]}</p>
     </div>
     <div id="gd-steps" hidden={!open}>
       <div><b>{t('本关要做什么','Your goal')}</b><span data-goal>{note.goal[idx]}</span></div>

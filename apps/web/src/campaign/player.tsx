@@ -33,6 +33,14 @@ const count = (run: Run, result?: Completion) => Object.values(run.tracks).filte
 type Saving = 'busy' | 'saved' | 'failed' | 'conflict'
 type Page = 'map' | 'device' | 'ending'
 type Overlay = 'archives' | 'save' | 'restart' | 'import'
+// Session preference: new tabs default to sound, and an explicit mute survives chapter changes.
+let playtestSound = true
+let turningOn: Promise<boolean> | undefined
+function startPlaytestSound() {
+  if (turningOn) return turningOn
+  turningOn = enableAudio().finally(()=>{ turningOn=undefined })
+  return turningOn
+}
 export type TrialPickerProps = {
   chapters: readonly Chapter[]
   lang: Run['lang']
@@ -74,6 +82,7 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
   const [error,report] = useState<Pair | null>(null)
   const [message,notify] = useState<Pair | null>(note)
   const [audio,sound] = useState(()=>Boolean(trial) && audioIsEnabled())
+  const [prefersSound,setPrefersSound] = useState(playtestSound)
   const [save,status] = useState<Saving>(blocked ? 'failed' : 'saved')
   const [pending,preview] = useState<Run | null>(null)
   const [epoch,bump] = useState(0)
@@ -103,6 +112,23 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
   useEffect(()=>{
     if (trial) setMusicScene(page==='device' && d.id==='P27' ? null : sector)
   },[trial,page,d.id,sector])
+  useEffect(()=>{
+    if (!trial || !prefersSound || audio) return
+    let live=true
+    // Don't create a suspended context on page load. The first real interaction unlocks Web Audio.
+    const unlock = (event:Event) => {
+      if (!event.isTrusted || !playtestSound || (event.target instanceof Element && event.target.closest('[data-audio]'))) return
+      if (event instanceof KeyboardEvent && (event.repeat || ['Alt','Control','Shift','Meta','Tab','Escape'].includes(event.key))) return
+      void startPlaytestSound().then(enabled=>{if(live && playtestSound && enabled)sound(true)})
+    }
+    document.addEventListener('click',unlock,true)
+    document.addEventListener('keydown',unlock,true)
+    return ()=>{
+      live=false
+      document.removeEventListener('click',unlock,true)
+      document.removeEventListener('keydown',unlock,true)
+    }
+  },[trial,prefersSound,audio])
 
   function saveRun(nextRun: Run) {
     if (nextRun === run) return
@@ -198,12 +224,17 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
       </button> : <button className="dc-tool" data-save={save} onClick={()=>show('save')}>{saveLabel[save]}</button>}
       <button className="dc-tool" data-audio aria-pressed={audio}
         title={trial?t('切换背景音乐与提示音','Toggle background music and sound effects'):undefined} onClick={async()=>{
-        if(audio){disableAudio();sound(false);return}
-        const enabled=await enableAudio()
+        if(audio || (trial && turningOn)){
+          if(trial){playtestSound=false;setPrefersSound(false)}
+          disableAudio();sound(false);return
+        }
+        if(trial){playtestSound=true;setPrefersSound(true)}
+        const enabled=await (trial?startPlaytestSound():enableAudio())
+        if(trial && !playtestSound)return
         sound(enabled)
         if(enabled)playCue('open')
-        else notify(['浏览器不支持音频。','Audio is unavailable in this browser.'])
-      }}>{audio?t('声音开','Sound on'):t('声音关','Sound off')}</button>
+        else notify(['浏览器未能启动音频，请再试一次。','The browser could not start sound. Please try again.'])
+      }}>{audio?t('声音开','Sound on'):trial&&prefersSound?t('开启声音','Enable sound'):t('声音关','Sound off')}</button>
       <button className="dc-plain" data-lang aria-label={t('切换为英文','Switch to Chinese')} onClick={()=>saveRun({...run,lang:zh?'en':'zh'})}>{t('EN','简中')}</button>
     </header>
     {trial && picking && page==='map' && <trial.Picker chapters={trial.chapters} lang={lang}
@@ -233,6 +264,8 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
       </aside>
     </main>}
     {page==='device' && <main className="dc-machine" data-device={d.id}>
+      <div className="dc-bench">
+      <div className="dc-device-left">
       <div className="dc-device-title">
         <div>
           <div className="dc-label">{code}　/　{d.id}　·　{d.difficulty}　·　{story.includes(d.id)?t('主线','MAIN'):t('支线','OPTIONAL')}</div>
@@ -243,7 +276,6 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
         </button>
       </div>
       {guide&&<guide.Lesson key={d.id} id={d.id} lang={lang} title={l(d.title)}/>}
-      <div className="dc-bench">
         <div className="dc-work">
           <div className="dc-panel">
             <d.Panel key={d.id+'-'+epoch} draft={draft} setDraft={value=>saveTrack(edit(track,value))}
@@ -266,6 +298,7 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
           </div>}
           {track.history.length>1 && <Replay device={d} track={track} lang={lang} key={d.id+'-'+track.cursor} />}
         </div>
+      </div>
         <aside className="dc-guide">
           <div className="dc-manual">
             <div className="dc-row"><b>{t('设备说明','Device manual')}</b><small>{d.id}</small></div>

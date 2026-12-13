@@ -88,3 +88,22 @@
   .dc-shell[data-guided] .dc-guide {grid-template-columns:1fr}
   .dc-shell[data-guided] .dc-work {min-width:0;overflow:auto}
 }
+
+/* Device screen: briefing and workbench share the left column; reference stays on the right. */
+.dc-device-left {min-width:0}
+.gd-course {padding:11px 14px;border-top:1px solid var(--dc-line);background:color-mix(in srgb,var(--dc-a) 5%,transparent)}
+.gd-course h3 {margin:0;font-size:13px;color:var(--dc-dim);display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.gd-course strong {font-weight:700;color:var(--dc-a)}
+.gd-course p {margin:5px 0 0;line-height:1.55;font-size:14px;overflow-wrap:anywhere}
+.gd-lesson-head {flex-wrap:wrap}
+@media (min-width: 951px) {
+  .dc-shell[data-guided] .dc-bench {grid-template-columns:minmax(0,1fr) clamp(265px,24vw,365px)}
+  .dc-shell[data-guided] .dc-guide {display:block}
+}
+@media (max-width: 1140px) {
+  .dc-device-left #gd-steps:not([hidden]) {display:flex;flex-direction:column;gap:8px}
+  .dc-device-left #gd-steps>div+div {padding-left:0;margin-left:0;border:0}
+}
+@media (max-width: 950px) {
+  .dc-bench {grid-template-columns:minmax(0,1fr)}
+}
