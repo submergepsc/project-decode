@@ -1,0 +1,138 @@
+.metro-control-panel {
+  --mc-ink: #fae9cb;
+  --mc-muted: #d1b899;
+  --mc-lit: #ffd174;
+  --mc-line: #634830;
+  --mc-machine: #2b2118;
+  color: var(--mc-ink);
+  min-width: 0;
+}
+.metro-control-panel :where(p, dd, dl) { margin: 0; }
+.metro-control-panel :where(code,b,.metro-control-banner p,.metro-control-queue > span) {
+  font-family: var(--mono, Consolas, monospace);
+}
+.metro-control-panel button {
+  height: auto;
+  min-height: 32px;
+  padding: 6px 8px;
+  color: var(--mc-ink);
+  border: 1px solid var(--mc-line);
+  border-radius: 4px;
+  background: var(--mc-machine);
+}
+.metro-control-panel button:enabled:hover,
+.metro-control-panel button[aria-pressed="true"] {
+  color: var(--mc-lit);
+  border-color: var(--mc-lit);
+  background: #433021;
+}
+.metro-control-panel button:focus-visible { outline-color: var(--mc-lit); }
+.metro-control-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 1px solid var(--mc-line);
+  border-radius: 5px;
+  background:
+    linear-gradient(90deg,#24190f,#281d12e8),
+    repeating-linear-gradient(120deg, transparent 0 10px, #ffbd5133 10px 12px);
+}
+.metro-control-banner p { font-size: 11px; font-weight: 700; letter-spacing: .13em; color: var(--mc-lit); margin-bottom: 3px; }
+.metro-control-available { display: grid; justify-items: end; text-align: right; }
+.metro-control-available small { color: var(--mc-muted); font-size: 11px; }
+.metro-control-available b { color: var(--mc-lit); font-size: 20px; white-space: nowrap; }
+.metro-control-processes {
+  margin: 10px 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.metro-control-panel .metro-control-process {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  text-align: left;
+  padding: 6px;
+}
+.metro-control-process > span { display: flex; align-items: center; justify-content: space-between; gap: 3px; }
+.metro-control-process > span:first-child { justify-content: flex-start; font-size: 12px; }
+.metro-control-process b, .metro-control-station-name b {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 23px;
+  border-radius: 3px;
+  color: var(--mc-lit);
+  background: #71492460;
+}
+.metro-control-process small { color: var(--mc-muted); font-size: 10px; }
+.metro-control-process code { font-size: 11px; white-space: nowrap; }
+.metro-control-queue {
+  min-height: 74px;
+  padding: 7px 8px;
+  border: 1px dashed var(--mc-line);
+  background: #1c1510;
+  border-radius: 5px;
+}
+.metro-control-queue > span { color: var(--mc-muted); font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+.metro-control-queue > div { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; min-height: 32px; padding-top: 4px; }
+.metro-control-queue button { display: flex; gap: 4px; align-items: center; min-height: 28px; padding: 3px 5px; }
+.metro-control-queue button small, .metro-control-note, .metro-control-queue p { color: var(--mc-muted); font-size: 11px; }
+.metro-control-queue button b { color: var(--mc-lit); font-size: 12px; }
+.metro-control-panel .metro-control-note { margin-top: 7px; }
+.metro-control-buses { display: flex; gap: 4px; }
+.metro-control-buses > div {
+  display: flex; align-items: center; gap: 5px;
+  padding: 3px 4px;
+  border: 1px solid var(--mc-line);
+  border-radius: 3px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.metro-control-buses span { color: var(--mc-lit); font-weight: 800; }
+.metro-control-buses div[data-overload="true"] { color: #ffb2a0; border-color: #aa604c; }
+.metro-control-panel .metro-control-records { 
+  display: grid;
+  grid-template-columns: 1.15fr .8fr 1.05fr;
+  gap: 5px;
+  margin: 6px 0;
+}
+.metro-control-records > div {
+  min-width: 0;
+  padding: 4px 6px;
+  border: 1px solid var(--mc-line);
+  border-radius: 4px;
+  background: #241a13;
+}
+.metro-control-records dt { color: var(--mc-muted); font-size: 10px; }
+.metro-control-records dd { font-size: 11px; }
+.metro-control-records small { color: var(--mc-muted); white-space: nowrap; }
+.metro-control-stations {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 6px;
+}
+.metro-control-stations > article {
+  min-width: 0;
+  padding: 5px;
+  border: 1px solid var(--mc-line);
+  border-radius: 5px;
+  background: var(--mc-machine);
+}
+.metro-control-station-name { display: flex; align-items: center; gap: 3px; font-size: 11px; }
+.metro-control-station-cost { margin: 3px 0; color: var(--mc-muted); font-size: 10px; }
+.metro-control-station-cost strong { color: var(--mc-lit); }
+.metro-control-lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.metro-control-panel .metro-control-lanes button {
+  min-height: 26px;
+  justify-content: center;
+  padding: 2px;
+  font: 700 11px var(--mono, Consolas, monospace);
+}
+@media (max-width: 540px) {
+  .metro-control-stations, .metro-control-processes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

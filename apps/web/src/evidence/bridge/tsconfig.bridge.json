@@ -1,0 +1,5 @@
+{
+  "extends": "../../../tsconfig.json",
+  "include": ["./index.ts", "./reader.ts"],
+  "references": [{ "path": "../../../tsconfig.p0.json" }]
+}

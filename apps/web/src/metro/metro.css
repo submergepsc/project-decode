@@ -1,0 +1,55 @@
+/* The map owns its artwork. Only recolour the shared instruments while in R02. */
+html[data-sector=r02] {
+  --dc-a:#f4b653;--dc-dim:#c2ad8d;--dc-line:#544431;--dc-bg:#211b14;
+  background:#15110d;color:#f4e9d8;
+}
+html[data-sector=r02] body {
+  background:radial-gradient(ellipse at 37% 0%,#54331462,transparent 66%),
+    linear-gradient(115deg,#16120e,#1c170f 72%,#13110f)!important;
+}
+html[data-sector=r02] :is(button,input,summary):focus-visible,
+html[data-sector=r02] .dc-plain:focus-within {outline-color:#ffdd92}
+.dc-shell[data-sector=r02] {
+  .dc-brand small,.dc-tally,.dc-tool[data-save=busy],.dc-row small,.dc-sub,.dc-hints>small {color:var(--dc-dim)}
+  .dc-tally strong {color:#ffdea3}
+  .dc-tally i,.dc-ruler i {background:#5a472f}
+  .dc-tool,.dc-device-title p,.dc-result p,.dc-narrative,.dc-dialog p {color:#dfcdb3}
+  .dc-plain {color:#f5deb8;background:#31271b;border-color:#6c5433}
+  .dc-action {background:linear-gradient(110deg,#ffcb72,#eeaa40);color:#2a1d0d;box-shadow:0 5px 18px #9b5d181c}
+  .dc-action:hover:enabled {background:#ffdb99;box-shadow:0 6px 18px #b778252b}
+  .dc-tool:hover,.dc-tool[aria-pressed=true],.dc-plain:hover:enabled {color:#ffcf78;border-color:#aa7e42;background:#43331d}
+  .dc-chapter {background:#152b31;border-color:#35535a;color:#b2e6e6}
+  .dc-chapter span {color:#77d4c7}
+  .dc-rail,.dc-work,.dc-manual,.dc-dialog {
+    background:linear-gradient(132deg,#2c241b,#201a14 77%);
+    box-shadow:0 16px 40px #08040045;
+  }
+  .dc-dialog {color:#f6e9d5}
+  .dc-dialog::backdrop {background:#0a0602c9}
+  .dc-label i {background:repeating-linear-gradient(90deg,var(--dc-a) 0 2px,transparent 2px 4px)}
+  .dc-chain {gap:9px;margin-bottom:18px;flex-grow:0}
+  .dc-chain button {padding:13px 12px;border-color:#493926;background:#211a12;font-size:14px}
+  .dc-chain span,.dc-chain b {color:#d0af7c}
+  .dc-chain [data-stage=next],.dc-chain button:hover:enabled {color:#ffebc5;background:#49331c;border-color:#a67d43}
+  .dc-chain [data-stage=next] span,.dc-chain [data-stage=next] b {color:#ffca70}
+  .dc-chain [data-stage=later] {color:#b29d80}
+  .dc-chain [data-stage=solved] b,.dc-result b {color:#a6e8ca}
+  .dc-chain [data-stage=assisted] b,.dc-result[data-result=assisted] b {color:#e1ccff}
+  .dc-rail>.dc-action {margin-top:auto}
+  .dc-panel {
+    background-color:#1e1914;
+    background-image:radial-gradient(ellipse at 50% 28%,#693f1757,transparent 75%),radial-gradient(#8d673733 .9px,transparent 1px);
+  }
+  .dc-manual ol,.dc-hints p {color:#e7d8c0}
+  .dc-manual li::marker {color:#e8b45f}
+  .dc-ruler i[data-lit=true] {background:var(--dc-a)}
+  .dc-result {background:#1c3029}
+  .dc-result[data-result=assisted] {background:#312642}
+  .dc-review>div {background:#1c1711}
+}
+@media(max-height:790px) {
+  .dc-shell[data-sector=r02] .dc-chain button {padding:10px}
+  .dc-shell[data-sector=r02] .dc-manual {padding:14px 16px}
+  .dc-shell[data-sector=r02] .dc-manual li {margin-bottom:6px}
+  .dc-shell[data-sector=r02] .dc-panel {min-height:300px}
+}

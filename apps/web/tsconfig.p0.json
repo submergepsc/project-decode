@@ -1,0 +1,18 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": false,
+    "emitDeclarationOnly": true,
+    "allowImportingTsExtensions": true,
+    "noUncheckedIndexedAccess": false,
+    "rootDir": "../../prototype/src",
+    "outDir": "node_modules/.p0",
+    "tsBuildInfoFile": "node_modules/.p0/contracts.tsbuildinfo"
+  },
+  "include": [
+    "../../prototype/src/rules.ts",
+    "../../prototype/src/protocol-deduction.ts",
+    "../../prototype/src/copy.ts"
+  ]
+}

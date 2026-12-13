@@ -1,0 +1,75 @@
+/* The restored editions keep their original palette when travelling. */
+html[data-sector=r04] {
+  --dc-a:#ff8795;--dc-dim:#ceafb7;--dc-line:#603440;--dc-bg:#21191d;
+  background:#100c10;color:#f6edf0;
+}
+html[data-sector=r04] body {
+  background:radial-gradient(ellipse at 19% 0%,#7c293640,transparent 65%),
+    radial-gradient(ellipse at 94% 10%,#9e684024,transparent 57%),#09090c!important;
+}
+html[data-sector=r04] :is(button,input,summary):focus-visible,
+html[data-sector=r04] .dc-plain:focus-within {outline-color:#ffced3}
+.dc-shell[data-sector=r04] {
+  .dc-brand small,.dc-tally,.dc-tool[data-save=busy],.dc-row small,.dc-sub,.dc-hints>small {color:var(--dc-dim)}
+  .dc-tally strong {color:#ffb7bc}
+  .dc-tally i,.dc-ruler i {background:#683945}
+  .dc-tool,.dc-device-title p,.dc-result p,.dc-narrative,.dc-dialog p {color:#e2cdd2}
+  .dc-plain {color:#f0d7da;background:#301f25;border-color:#783c48}
+  .dc-action {background:#ff8d99;color:#280d11;box-shadow:0 4px 16px #f14d6520}
+  .dc-action:hover:enabled {background:#ffb2b9;box-shadow:0 5px 22px #c942512d}
+  .dc-tool:hover,.dc-tool[aria-pressed=true],.dc-plain:hover:enabled {color:#ffadc0;border-color:#b9546c;background:#492332}
+  .dc-rail,.dc-work,.dc-manual,.dc-dialog {
+    background:linear-gradient(118deg,#2d1f24,#1c151a 80%);
+    box-shadow:0 16px 40px #0c040644;
+  }
+  .dc-rail {background:radial-gradient(ellipse at 100% 0%,#b6353521,transparent 64%),#21191d}
+  .dc-dialog {color:#f6edf0}
+  .dc-dialog::backdrop {background:#09090cd9}
+  .dc-label {color:#ffc398}
+  .dc-label i {background:repeating-linear-gradient(90deg,#ffb57f 0 2px,transparent 2px 4px)}
+  .dc-chain {gap:9px;margin-bottom:18px;flex-grow:0}
+  .dc-chain button {padding:13px 12px;border-color:#5e3039;background:#271819;font-size:14px}
+  .dc-chain span,.dc-chain b {color:#e3bdc4}
+  .dc-chain [data-stage=next],.dc-chain button:hover:enabled {color:#fff4f3;background:#461e28;border-color:#bb5d68}
+  .dc-chain [data-stage=next] span,.dc-chain [data-stage=next] b {color:#ffb0b3}
+  .dc-chain [data-stage=later] {color:#c1a8a1}
+  .dc-chain [data-stage=solved] b,.dc-result b {color:#ffb5bf}
+  .dc-chain [data-stage=assisted] b,.dc-result[data-result=assisted] b {color:#ffd097}
+  .dc-rail>.dc-action {margin-top:auto}
+  .dc-panel {
+    background-color:#1b1115;
+    background-image:radial-gradient(ellipse at 50% 28%,#803d402b,transparent 76%),radial-gradient(#cf839734 .9px,transparent 1px);
+  }
+  .dc-manual ol,.dc-hints p {color:#efe0da}
+  .dc-manual li::marker {color:#eb979d}
+  .dc-ruler i[data-lit=true] {background:#ffc893}
+  .dc-result {background:#40232a}
+  .dc-result[data-result=assisted] {background:#362720}
+  .dc-review>div {background:#120d0e}
+}
+.dc-shell .dc-bar .dc-chapter[data-chapter=r04] {background:#341821;border-color:#964657;color:#ffc2ca}
+.dc-shell .dc-bar .dc-chapter[data-chapter=r04] span {color:#ff8795}
+.dc-follow {display:flex;justify-content:flex-end;padding:14px 0 22px}
+.dc-shell[data-sector=r04] .dc-chain button {min-height:52px;font-size:15px}
+.dc-shell[data-sector=r04] .dc-manual summary {color:#d8b5b8}
+.dc-shell[data-sector=r04] .dc-replay summary {color:#eabcc3}
+.dc-shell[data-sector=r04] .dc-hints p b {color:#ffd095}
+@media(max-height:790px) {
+  .dc-shell[data-sector=r04] .dc-manual {padding:14px 16px}
+  .dc-shell[data-sector=r04] .dc-manual li {margin-bottom:6px}
+  .dc-shell[data-sector=r04] .dc-panel {min-height:300px}
+}
+@media(max-width:1420px) {
+  .dc-shell[data-full] .dc-bar {gap:7px}
+  .dc-shell[data-full] .dc-bar .dc-brand {font-size:15px;gap:7px;margin-right:5px;letter-spacing:.05em}
+  .dc-shell[data-full] .dc-bar .dc-tally {gap:5px;font-size:12px}
+  .dc-shell[data-full] .dc-bar .dc-brand small {letter-spacing:.14em}
+  .dc-shell[data-full] .dc-bar .dc-tool,.dc-shell[data-full] .dc-bar .dc-chapter {padding-inline:8px;font-size:13px}
+}
+@media(max-width:1210px) {
+  .dc-shell[data-full] .dc-bar .dc-brand div {display:none}
+  .dc-shell[data-full] .dc-bar .dc-chapter {padding-inline:6px;font-size:12px}
+}
+@media(max-width:1040px) {
+  .dc-shell[data-full] .dc-bar {flex-wrap:wrap;height:auto;padding:8px 0}
+}

@@ -1,0 +1,128 @@
+.metro-finale {
+  --forge-ink: #f5eadd;
+  --forge-muted: #d1b9a1;
+  --forge-amber: #f7c488;
+  --forge-steel: #d0d3ba;
+  --forge-mono: "Cascadia Mono", Consolas, monospace;
+  display: grid;
+  grid-template-columns: minmax(0,1.22fr) minmax(310px,1fr);
+  min-inline-size: 0;
+  gap: 1px;
+  border: 1px solid #816344;
+  background: #816344;
+  color: var(--forge-ink);
+  box-shadow: 0 14px 65px #0d0706a6;
+}
+.metro-finale__hero {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-block-size: clamp(410px, 72vh, 694px);
+  padding: clamp(18px, 2.8vw, 41px);
+  overflow: hidden;
+  background: #291e17;
+}
+.metro-finale__hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, #120d0bea 0, #201613ba 16%, #16110c19 42%, transparent 70%, #1b1008eb 100%);
+}
+.metro-finale__art { position: absolute; z-index: -2; inset: 0; inline-size: 100%; block-size: 100%; }
+.metro-finale__pulse { stroke-dasharray: 22 146; animation: metro-finale-pulse 4.4s linear infinite; }
+@keyframes metro-finale-pulse { to { stroke-dashoffset: -168; } }
+.metro-finale__headline span, .metro-finale__metrics dd, .metro-finale__checks dd, .metro-finale__echo b {
+  font-family: var(--forge-mono);
+  font-weight: 700;
+}
+.metro-finale__headline span { color: var(--forge-amber); font-size: 12px; letter-spacing: .095em; }
+.metro-finale__headline span::before { content: "▪▪"; color: #f4af65; padding-inline-end: 8px; }
+.metro-finale__headline h1 {
+  margin: 6px 0 0;
+  line-height: 1.08;
+  letter-spacing: .015em;
+  font-size: clamp(28px, 3.3vw, 57px);
+  font-weight: 720;
+  text-wrap: balance;
+  text-shadow: 0 2px 4px #100b08, 0 3px 10px #100b08;
+}
+.metro-finale__headline h1:focus { outline: none; }
+.metro-finale__headline p { color: #f5dbc0; font-size: 13px; margin: 8px 0 0; text-shadow: 0 2px 3px #100b08; }
+.metro-finale__metrics, .metro-finale__checks {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  background: #271b13ef;
+  border: 1px solid #8b6645;
+}
+.metro-finale__metrics div, .metro-finale__checks div { min-inline-size: 0; }
+.metro-finale__metrics div { padding: 8px clamp(6px, 1.23vw, 17px); }
+.metro-finale__metrics div + div, .metro-finale__checks div + div { border-inline-start: 1px solid #795739; }
+.metro-finale__metrics dt, .metro-finale__checks dt { color: var(--forge-muted); font-size: 12px; }
+.metro-finale__metrics dd { color: var(--forge-amber); margin: 3px 0 0; font-size: clamp(26px, 3vw, 40px); letter-spacing: .1em; }
+.metro-finale__metrics div:last-child dd { color: var(--forge-steel); }
+.metro-finale__transcript {
+  min-inline-size: 0;
+  display: grid;
+  align-content: center;
+  gap: clamp(10px, 1.35vw, 18px);
+  padding: clamp(16px, 2.25vw, 35px);
+  background: radial-gradient(ellipse at 15% 5%, #392a22, #211916 73%);
+}
+.metro-finale__voice { display: flex; align-items: center; gap: 8px; }
+.metro-finale__badge {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: 29px;
+  block-size: 29px;
+  border: 1px solid #c59b6d;
+  border-radius: 30% 30% 9% 9%;
+  background: #493322;
+  color: var(--forge-amber);
+  font: 700 13px var(--forge-mono);
+}
+.metro-finale__voice h2 { font-size: clamp(15px, 1.33vw, 21px); margin: 0; }
+.metro-finale__lines { display: grid; gap: .6em; font-size: clamp(13px, 1.13vw, 17px); color: var(--forge-muted); line-height: 1.46; }
+.metro-finale__lines p { margin: 0; }
+.metro-finale__lines p:first-child { color: var(--forge-ink); }
+.metro-finale__checks div { padding: 7px clamp(5px, 1.05vw, 12px); }
+.metro-finale__checks dd { margin: 3px 0 1px; color: var(--forge-amber); font-size: clamp(10px, 1vw, 14px); overflow-wrap: anywhere; }
+.metro-finale__echo {
+  border: 1px solid #a2966861;
+  border-inline-start: 2px solid #b0a378;
+  background: #26261ee0;
+  padding: 9px 12px;
+  color: var(--forge-steel);
+}
+.metro-finale__echo .metro-finale__badge { block-size: 24px; inline-size: 24px; color: #e2dfbd; border-color: #a69b72; background: #403928; }
+.metro-finale__echo h2 { font-size: clamp(13px,1.13vw,17px); }
+.metro-finale__echo b { margin-inline-start: auto; white-space: nowrap; font-size: 13px; }
+.metro-finale__echo small { display: block; margin-block-start: 6px; color: #c6c4a1; font-size: 11px; }
+.metro-finale__echo p { margin: 2px 0; color: #eaead9; font-size: clamp(12px,1.1vw,16px); line-height: 1.43; }
+.metro-finale__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.metro-finale__actions button {
+  border: 1px solid #ac8055;
+  padding: 0 13px;
+  min-block-size: 39px;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--forge-ink);
+  font-size: 13px;
+  font-weight: 660;
+}
+.metro-finale__actions button[data-home] { border-color: var(--forge-amber); background: var(--forge-amber); color: #281a13; }
+.metro-finale__actions button[data-home]:hover { border-color: #ffdeaa; background: #ffdeaa; color: #281a13; }
+.metro-finale__actions button[data-restart]:hover { border-color: #ffe4bb; color: #ffe4bb; }
+.metro-finale__actions button:focus-visible { outline: 2px solid var(--forge-amber); outline-offset: 3px; }
+@media (max-width: 800px) {
+  .metro-finale { grid-template-columns: minmax(0,1fr); }
+  .metro-finale__hero { min-block-size: 390px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .metro-finale__pulse { animation: none; opacity: .6; }
+}

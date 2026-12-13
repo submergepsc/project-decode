@@ -1,0 +1,90 @@
+/* The handbook is mounted only by guided.html. Keep styles out of classic editions. */
+[data-edition=guided] body {min-width:0}
+.dc-shell[data-guided] .dc-bar {gap:7px;flex-wrap:wrap;min-height:62px;height:auto;padding:9px 0;margin-bottom:16px}
+.dc-shell[data-guided] .dc-tool.gd-trigger {color:var(--dc-a);border-color:color-mix(in srgb,var(--dc-a) 42%,transparent)}
+.dc-shell[data-guided] .dc-device-title {margin-bottom:12px}
+.dc-shell[data-guided] .dc-device-title h1{font-size:clamp(22px,2vw,32px);margin-top:5px}
+.gd-full-goal {margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--dc-dim)}
+.gd-modal {color:#e7f5fa;background:radial-gradient(ellipse at 96% 0%,#1d434e88,transparent 65%),#0d1d2b;
+  width:min(700px,94vw);border:1px solid #467384;padding:24px 30px;border-radius:12px;
+  max-height:94dvh;overscroll-behavior:contain;box-shadow:0 30px 88px #020713b0}
+.gd-modal::backdrop {background:#030c18d9;backdrop-filter:blur(5px)}
+.gd-modal header,.gd-modal footer,.gd-lesson-head,.gd-taps {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gd-modal header>span,.gd-modal h3,.gd-dial,.gd-path b {color:#84ecda}
+.gd-modal header>span,.gd-modal h3 {font:700 13px/1.6 var(--dc-mono);letter-spacing:.08em}
+.gd-modal h2 {font-size:clamp(24px,2.1vw,32px);line-height:1.28;margin:14px 0 9px;text-wrap:balance}
+.gd-modal h3 {font-family:inherit;font-size:15px;margin:16px 0 3px}
+.gd-modal p{font-size:16px;line-height:1.65;color:#d1e3ef;margin:4px 0 12px}
+.gd-modal small {font-size:13px;line-height:1.55;color:#adc9d7}
+.gd-modal footer {border-top:1px solid #355160;padding-top:16px;margin-top:16px;flex-wrap:wrap}
+.gd-dial {width:112px;float:right;margin:20px 0 10px 15px}
+.gd-path {display:grid;gap:12px;clear:both;margin:18px 0;padding:16px;background:#061522a8;border-left:3px solid #6ae4c9}
+.gd-path p {font-size:15px;display:grid;grid-template-columns:7em 1fr;gap:12px;margin:0;line-height:1.6}
+.gd-lesson {margin:0 0 14px;border-radius:6px;border:1px solid var(--dc-line);background:var(--dc-bg);border-left:3px solid var(--dc-a)}
+.gd-lesson-head {padding:4px 10px}
+.gd-lesson-head button{color:var(--dc-a);font-size:14px;font-weight:650;background:none;border:0;padding:5px;border-radius:3px}
+.gd-lesson-head .gd-read {color:#ffdb9d;background:#362c20;border:1px solid #715e3d;padding:4px 11px}
+.gd-lesson-head .gd-read small {font-size:12px;color:#fff0d1;margin-inline:6px}
+.gd-lesson-head button:hover {background:#294458;color:white}
+#gd-steps:not([hidden]) {display:grid;grid-template-columns: .94fr 1.37fr 1fr;margin:4px 16px 14px}
+#gd-steps>div {display:flex;flex-direction:column;gap:3px;line-height:1.5;font-size:15px}
+#gd-steps>div+div {padding-left:18px;margin-left:18px;border-left:1px solid var(--dc-line)}
+#gd-steps b {color:var(--dc-dim);font-size:13px;font-weight:650}
+.gd-toy {display:grid;gap:11px;background:#071523;border:1px solid #274956;border-radius:6px;padding:15px}
+.gd-lamp-key,.gd-markers{color:#b0d0e3;font-size:14px;text-align:center}
+.gd-lamps,.gd-links,.gd-axis {display:flex;align-items:stretch;justify-content:center;gap:38px}
+.gd-lamps>div,.gd-links>span,.gd-axis>span{position:relative;min-width:0;text-align:center;display:grid;gap:4px;justify-items:center;align-items:center;
+  font-size:14px;padding:8px 10px;border:1px solid #3c5667;background:#102638;border-radius:5px;flex:1}
+.gd-lamps>div+div::before,.gd-links>span+span::before{content:'→';position:absolute;top:50%;transform:translateY(-50%);left:-33px;color:#8ce5d5;font-size:23px}
+.gd-lamps b,.gd-links b{font:700 17px/1.25 var(--dc-mono);color:#b9f7ee}
+.gd-lamps i{display:inline-block;vertical-align:middle;border-radius:50%;background:white;border:2px solid #adbac6;width:24px;height:24px;margin:2px 4px}
+.gd-lamps :is([data-current="1"],[data-target="1"]){background:#040709}
+.gd-lamps [data-target]{outline:1px dashed #9ddde6;outline-offset:2px}
+.gd-taps {justify-content:center;flex-wrap:wrap}
+.gd-taps button {font-size:14px;padding:6px 13px;border:1px solid #456676;background:#142c40;border-radius:4px}
+.gd-taps [aria-pressed=true],.gd-axis>[data-used=true] {color:#a4ffe4;border-color:#72d5b9;background:#134139}
+.gd-toy [role=status]{font-size:15px;line-height:1.55;color:#dcebf9;text-align:center}
+.gd-axis {gap:4px}
+.gd-axis>span {font:600 15px/1.5 var(--dc-mono)}
+.gd-axis>span>span {white-space:nowrap}
+@media(max-width:1360px){
+  .dc-shell[data-guided] .dc-bar .dc-brand div {display:none}
+  .dc-shell[data-guided] .dc-bar .dc-brand {margin:0}
+  .dc-shell[data-guided] .dc-bar .dc-tool,.dc-shell[data-guided] .dc-bar .dc-chapter {padding:6px;font-size:13px}
+  .dc-shell[data-guided] .dc-bar .dc-chapter {gap:5px}
+}
+@media(max-height:790px){
+  .gd-modal {padding:16px 22px}
+  .gd-modal h2 {margin:9px 0}
+  .gd-modal p {font-size:15px;line-height:1.5}
+  .gd-modal footer {margin-top:13px;padding-top:12px}
+  .gd-modal h3 {margin-top:8px}
+  .gd-toy {gap:9px;padding:11px}
+  .gd-path {margin:12px 0;padding:13px;gap:9px}
+  .dc-shell[data-guided] .dc-bar {margin-bottom:12px}
+  .dc-shell[data-guided] .dc-device-title {margin-bottom:9px}
+  #gd-steps:not([hidden]) {margin:0 14px 11px}
+  #gd-steps>div {font-size:14px;line-height:1.45}
+}
+@media(max-width:1110px){
+  .dc-shell[data-guided] {padding-inline:16px}
+  .dc-shell[data-guided] .dc-bar {gap:5px}
+  .dc-shell[data-guided] .dc-bar .dc-chapter {font-size:12px}
+  .dc-shell[data-guided] .dc-bench {grid-template-columns:minmax(0,1fr)}
+  .dc-shell[data-guided] .dc-guide {display:grid;grid-template-columns:1.25fr 1fr;align-items:start}
+}
+@media(max-width:820px){
+  #gd-steps:not([hidden]) {display:flex;flex-direction:column;gap:9px}
+  #gd-steps>div+div {padding-left:0;margin-left:0;border:0}
+  .gd-dial{display:none}
+  .gd-modal {padding:15px}
+  .gd-path p {grid-template-columns:1fr;gap:1px}
+  .gd-lamps,.gd-links {gap:23px}
+  .gd-lamps>div+div::before,.gd-links>span+span::before {left:-22px;font-size:17px}
+  .gd-axis {flex-wrap:wrap}
+  .gd-links>span,.gd-lamps>div {padding:6px 3px;font-size:13px}
+  .gd-links b {font-size:13px}
+  .gd-lamps i {height:16px;width:16px}
+  .dc-shell[data-guided] .dc-guide {grid-template-columns:1fr}
+  .dc-shell[data-guided] .dc-work {min-width:0;overflow:auto}
+}

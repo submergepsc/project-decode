@@ -1,0 +1,195 @@
+.metro-world {
+  --metro-ink: #f1e6d8;
+  --metro-mute: #c6ad95;
+  --metro-live: #f0be79;
+  --metro-rule: #76563b;
+  --metro-terminal: "Cascadia Mono", Consolas, monospace;
+  min-inline-size: 0;
+  background: #201914;
+  color: var(--metro-ink);
+  border: 1px solid var(--metro-rule);
+  box-shadow: 0 9px 24px #100a06ba, inset 0 1px #e1ba7a35;
+}
+.metro-world__head, .metro-world__foot {
+  min-block-size: 47px;
+  padding: 6px clamp(10px, 1.35vw, 22px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(95deg, #372819, #211914 47%, #261c15);
+}
+.metro-world__head {
+  position: relative;
+  z-index: 10;
+  border-block-end: 1px solid var(--metro-rule);
+}
+.metro-world__heading { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.metro-world__heading span { font: 750 13px var(--metro-terminal); color: var(--metro-live); letter-spacing: .08em; border-inline-end: 1px solid #816041; padding-inline-end: 12px; }
+.metro-world__heading h2 { margin: 0; font-size: clamp(18px, 1.85vw, 30px); font-weight: 700; line-height: 1.12; letter-spacing: .015em; }
+.metro-brief { position: relative; }
+.metro-brief summary {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+  border: 1px solid #94704b;
+  background: #271e16;
+  color: #f0d0a9;
+  padding: 4px 8px;
+  font: 600 11px/1.35 var(--metro-terminal);
+  letter-spacing: .05em;
+}
+.metro-brief summary::-webkit-details-marker { display: none; }
+.metro-brief summary:hover, .metro-brief[open] summary { color: #ffe2b7; background: #48311d; }
+.metro-brief summary:focus-visible { outline: 2px solid var(--metro-live); outline-offset: 3px; }
+.metro-brief__body {
+  position: absolute;
+  inset-block-start: calc(100% + 7px);
+  inset-inline-end: 0;
+  inline-size: min(46vw, 335px);
+  background: #251d17fa;
+  color: var(--metro-ink);
+  box-shadow: 0 13px 24px #080503b3;
+  border: 1px solid #a87f52;
+  padding: 14px 16px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.metro-brief__body p { margin: 0; }
+.metro-brief__body p + p { margin-block-start: 10px; padding-block-start: 9px; border-block-start: 1px solid #644a34; }
+.metro-brief__body b { font: 700 11px var(--metro-terminal); display: block; color: var(--metro-live); margin-block-end: 4px; }
+.metro-brief__body p + p b { color: #c1c9d2; }
+
+.metro-world__stage {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 1200 / 640;
+  isolation: isolate;
+  background: #211914;
+}
+.metro-world__art { display: block; inline-size: 100%; block-size: 100%; pointer-events: none; }
+.metro-world__maptext {
+  fill: #bea185;
+  font: 550 13px var(--metro-terminal);
+  letter-spacing: .085em;
+  paint-order: stroke;
+  stroke: #1a130e;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.metro-world__maptext .metro-world__eyebrow { fill: #e8bd91; font-size: 17px; letter-spacing: .11em; }
+.metro-world__track { color: #b28455; }
+.metro-world__track polyline, .metro-world__route { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.metro-world__ballast { stroke: #191410; stroke-width: 11; }
+.metro-world__ties { stroke: #876445; stroke-width: 6; stroke-dasharray: 1 6; stroke-linecap: butt !important; opacity: .68; }
+.metro-world__rails { stroke: currentColor; stroke-width: 1.8; opacity: .85; }
+.metro-world__track circle { fill: #ebbe79; opacity: .7; }
+.metro-world__track[data-main="true"] { color: #e9b673; }
+.metro-world__track[data-main="true"] .metro-world__ballast { stroke-width: 15; }
+.metro-world__track[data-main="true"] .metro-world__ties { stroke-width: 10; }
+.metro-world__track[data-main="true"] .metro-world__rails { stroke-width: 2.8; }
+.metro-world__track[data-status="solved"] { color: #c2db94; }
+.metro-world__track[data-status="assisted"] { color: #dfc7ed; }
+.metro-world__track[data-unlock="false"] { opacity: .46; }
+.metro-world__track[data-main="false"] .metro-world__rails { stroke-dasharray: 6 5; }
+.metro-world__track[data-unlock="false"] .metro-world__rails { stroke-dasharray: 8 7; }
+.metro-world__route { stroke: #ffda9a; stroke-width: 4; stroke-dasharray: 4 6; }
+.metro-world__tram { filter: drop-shadow(0 0 5px #f2a25db8); }
+.metro-world__tram[data-moving="true"] { filter: drop-shadow(0 0 6px #ffc575); }
+
+.metro-world .metro-world__station {
+  --metro-port: clamp(23px, 2.8cqi, 35px);
+  --metro-signal: #d3ae80;
+  position: absolute;
+  z-index: 2;
+  transform: translate(calc(var(--metro-port) * -.5), -50%);
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: clamp(3px, .52cqi, 8px);
+  inline-size: max-content;
+  block-size: max(32px, var(--metro-port));
+  max-inline-size: min(20cqi, 230px);
+  margin: 0;
+  padding: 0;
+  color: var(--metro-ink);
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  text-align: start;
+  touch-action: manipulation;
+}
+.metro-world .metro-world__station[data-reverse="true"] {
+  transform: translate(calc(-100% + var(--metro-port) * .5), -50%);
+  flex-direction: row-reverse;
+}
+.metro-world .metro-world__station[data-main="true"] { --metro-port: clamp(29px, 3.5cqi, 44px); --metro-signal: #ffcd88; z-index: 3; }
+.metro-world .metro-world__station[data-map-status="solved"] { --metro-signal: #c9df98; }
+.metro-world .metro-world__station[data-map-status="assisted"] { --metro-signal: #e7caef; }
+.metro-world .metro-world__station[aria-current="location"], .metro-world .metro-world__station[data-travel="true"] { --metro-signal: #ffe7b7; }
+.metro-world .metro-world__station[data-map-status="locked"] { --metro-signal: #b9a392; color: #c9b6a6; cursor: default; }
+.metro-world__port {
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--metro-port);
+  inline-size: var(--metro-port);
+  block-size: var(--metro-port);
+  border: 1px solid var(--metro-signal);
+  background: #3a2a1c;
+  color: var(--metro-signal);
+  border-radius: 24% 24% 10% 10%;
+  font: 750 clamp(12px, 1.34cqi, 17px) var(--metro-terminal);
+  transform: scale(.79);
+  box-shadow: 0 0 0 3px #221811, inset 0 0 0 1px #ab865455;
+}
+.metro-world__station[data-main="true"] .metro-world__port { box-shadow: 0 0 0 3px #37251a, 0 0 0 4px #b28352, 0 0 10px #e5ac663e; }
+.metro-world__station[data-map-status="locked"] .metro-world__port { border-style: dashed; background: #271f19; box-shadow: none; }
+.metro-world__tag {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(3px, .53cqi, 7px);
+  padding: 3px clamp(4px, .55cqi, 8px);
+  min-inline-size: 0;
+  line-height: 1.19;
+  font-size: clamp(12px, 1.23cqi, 15px);
+  font-weight: 560;
+  border: 1px solid #78593c;
+  background: #1c150fef;
+  box-shadow: 0 2px 8px #0603018c;
+}
+.metro-world__tag b { color: var(--metro-signal); font: 700 clamp(11px, 1.12cqi, 14px) var(--metro-terminal); }
+.metro-world__name { min-inline-size: 0; }
+.metro-world__station[data-main="true"] .metro-world__tag { font-weight: 700; }
+.metro-world__station[data-map-status="locked"] .metro-world__name { display: none; }
+.metro-world .metro-world__station:focus-visible, .metro-world .metro-world__station:hover { z-index: 6; }
+.metro-world .metro-world__station:focus-visible { outline: 2px solid #ffdb9e; outline-offset: 4px; }
+.metro-world .metro-world__station:hover .metro-world__tag, .metro-world .metro-world__station:focus-visible .metro-world__tag {
+  border-color: var(--metro-signal);
+  background: #34251a;
+  color: #fbe6ce;
+}
+.metro-world__foot { border-block-start: 1px solid var(--metro-rule); min-block-size: 44px; }
+.metro-world__notice {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  min-inline-size: 0;
+  color: var(--metro-mute);
+  font-size: 12px;
+}
+.metro-world__notice strong { color: var(--metro-ink); }
+.metro-world__meters {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  white-space: nowrap;
+  color: #d8c0a7;
+  font-size: 12px;
+}
+.metro-world__meters b { font: 700 12px var(--metro-terminal); color: var(--metro-live); margin-inline-start: 4px; }
+@media (max-width: 690px) {
+  .metro-world__station[data-main="false"] .metro-world__name, .metro-world__scan { display: none; }
+}

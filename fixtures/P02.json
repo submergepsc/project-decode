@@ -1,0 +1,80 @@
+{
+  "id": "P02",
+  "rowCounts": [
+    5,
+    0,
+    4,
+    2,
+    3,
+    1
+  ],
+  "columnCounts": [
+    3,
+    3,
+    1,
+    4,
+    2,
+    2
+  ],
+  "padding": "4 trailing zero bits",
+  "frame": "F sentinel + 5 move nibbles + 2 hex checksum digits (sum of move nibble values)",
+  "start": [
+    1,
+    1
+  ],
+  "end": [
+    2,
+    1
+  ],
+  "directionOrder": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+  ],
+  "moveCode": "2*direction+(distance-1)",
+  "matrix": [
+    "111101",
+    "000000",
+    "110110",
+    "010100",
+    "000111",
+    "100000"
+  ],
+  "expected": "F40D941E",
+  "path": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      1
+    ]
+  ],
+  "solutionPolicy": "unique",
+  "count": 1,
+  "rejected": [
+    "F40D941F"
+  ]
+}

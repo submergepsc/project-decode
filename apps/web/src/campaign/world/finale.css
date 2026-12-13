@@ -1,0 +1,134 @@
+.world-finale {
+  --finale-ink: #e5f4f7;
+  --finale-mute: #a2becb;
+  --finale-mint: #91fbec;
+  --finale-contact: #c7bcf6;
+  --finale-mono: "Cascadia Mono", Consolas, "SFMono-Regular", monospace;
+  min-inline-size: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
+  gap: 1px;
+  border: 1px solid #315463;
+  background: #315463;
+  color: var(--finale-ink);
+  box-shadow: 0 15px 75px #020a11a0;
+}
+
+.world-finale__hero {
+  position: relative;
+  min-block-size: clamp(450px, 75vh, 719px);
+  padding: clamp(20px, 3vw, 46px);
+  isolation: isolate;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  overflow: hidden;
+  background: #0c1b2d;
+}
+.world-finale__hero::before, .world-finale__hero::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+  inset: 0;
+  z-index: -1;
+}
+.world-finale__hero::before {
+  background: linear-gradient(#071222eb 0%, #0a1b2aa1 21%, #0b1c2c12 44%, transparent 61%, #07111def 100%);
+}
+.world-finale__hero::after {
+  inset: 12px;
+  border: 1px solid #91dacf36;
+}
+.world-finale__city { position: absolute; z-index: -2; inset: 0; inline-size: 100%; block-size: 100%; overflow: hidden; }
+.world-finale__pulse { stroke-dasharray: 24 220; animation: world-finish-pulse 5.5s linear infinite; }
+@keyframes world-finish-pulse { to { stroke-dashoffset: -244; } }
+
+.world-finale__head span, .world-finale__echo span, .world-finale__proof dd, .world-finale__metrics dd {
+  font-family: var(--finale-mono);
+  font-weight: 630;
+  letter-spacing: .075em;
+}
+.world-finale__head span {
+  color: var(--finale-mint);
+  font-size: 12px;
+  text-shadow: 0 2px 5px #06151a;
+}
+.world-finale__head span::before {
+  content: "";
+  display: inline-block;
+  inline-size: 14px;
+  block-size: 8px;
+  margin-inline-end: .7em;
+  background: repeating-linear-gradient(90deg, var(--finale-mint) 0 3px, transparent 3px 5px);
+  transform: skewX(-19deg);
+}
+.world-finale__head h1 {
+  margin: 7px 0 2px;
+  line-height: 1.07;
+  font-size: clamp(27px, 3.6vw, 60px);
+  font-weight: 720;
+  letter-spacing: .005em;
+  text-wrap: balance;
+  text-shadow: 0 4px 16px #06151a, 0 2px 4px #06151a;
+}
+.world-finale__head h1:focus { outline: none; }
+.world-finale__head p { font-size: 13px; color: #c0ebe9; letter-spacing: .05em; margin: 8px 0 0; text-shadow: 0 2px 4px #06151a; }
+
+.world-finale__metrics, .world-finale__proof {
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid #48707c;
+  background: #0a1b2bec;
+}
+.world-finale__metrics div, .world-finale__proof div { min-inline-size: 0; }
+.world-finale__metrics div { padding: clamp(8px, 1.2vw, 18px); }
+.world-finale__metrics div + div, .world-finale__proof div + div { border-inline-start: 1px solid #304f5c; }
+.world-finale__metrics dt, .world-finale__proof dt { font-size: 12px; color: var(--finale-mute); }
+.world-finale__metrics dd, .world-finale__proof dd { margin: 3px 0 0; }
+.world-finale__metrics dd { font-size: clamp(26px, 3vw, 43px); color: var(--finale-mint); }
+.world-finale__metrics div:last-child dd { color: var(--finale-contact); }
+
+.world-finale__panel {
+  min-inline-size: 0;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(11px, 1.5vw, 20px);
+  padding: clamp(17px, 2.5vw, 39px);
+  background: radial-gradient(ellipse at 0 0, #1a3b49 0, #0c1a2a 71%);
+}
+.world-finale__label { display: flex; align-items: center; gap: 10px; }
+.world-finale__avatar { border: 1px solid #61a7aa; color: var(--finale-mint); border-radius: 3px; inline-size: 35px; block-size: 35px; background: #183742; flex-shrink: 0; display: grid; place-items: center; }
+.world-finale__avatar svg { inline-size: 24px; block-size: 24px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+.world-finale__label h2 { margin: 0; min-inline-size: 0; font-size: clamp(15px, 1.3vw, 22px); font-weight: 670; }
+.world-finale__lines { display: grid; gap: .65em; color: var(--finale-mute); font-size: clamp(13px, 1.15vw, 17px); line-height: 1.53; }
+.world-finale__lines p { margin: 0; }
+.world-finale__lines p:first-child, .world-finale__lines p:last-child { color: var(--finale-ink); }
+.world-finale__proof div { padding: 8px clamp(5px, 1vw, 13px); }
+.world-finale__proof dd { color: var(--finale-mint); font-size: clamp(11px, 1vw, 15px); overflow-wrap: anywhere; }
+
+.world-finale__echo {
+  padding: 9px 12px;
+  border: 1px solid #7b73a269;
+  border-inline-start: 2px solid #af9fe5;
+  background: #251c3f80;
+  color: var(--finale-contact);
+}
+.world-finale__echo span { font-size: 11px; text-transform: uppercase; }
+.world-finale__echo p { font-size: clamp(16px, 1.45vw, 23px); color: #f0e8ff; margin: 3px 0 1px; }
+.world-finale__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-block-start: 4px; }
+.world-finale__actions button { padding: 0 15px; min-block-size: 40px; border-radius: 3px; border: 1px solid #6ca1aa; font-size: 13px; font-weight: 650; color: var(--finale-ink); background: transparent; }
+.world-finale__actions button[data-home] { color: #091f28; background: var(--finale-mint); border-color: var(--finale-mint); }
+.world-finale__actions button[data-home]:hover { color: #091f28; background: #b6ffef; border-color: #b6ffef; }
+.world-finale__actions button[data-restart]:hover { color: var(--finale-mint); border-color: var(--finale-mint); }
+.world-finale__actions button:focus-visible { outline: 2px solid var(--finale-mint); outline-offset: 3px; }
+@media (max-width: 800px) {
+  .world-finale { grid-template-columns: minmax(0, 1fr); }
+  .world-finale__hero { min-block-size: 390px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .world-finale__pulse { animation: none; stroke-opacity: .65; }
+}

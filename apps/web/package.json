@@ -1,0 +1,29 @@
+{
+  "name": "@decode/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build && pnpm run build:offline",
+    "build:local-debug": "vite build --mode local-debug",
+    "build:offline": "vite build --mode offline && vite build --mode metro && vite build --mode lab && vite build --mode zero && vite build --mode challenge && vite build --mode workbench && vite build --mode evidence && vite build --mode guided",
+    "test": "node --test src/campaign/*/*.test.mjs src/metro/*/*.test.mjs src/lab/*/*.test.mjs src/zero/*/*.test.mjs src/challenge/*/*.test.mjs src/workbench/*/*.test.mjs src/evidence/*/*.test.mjs src/guide/*.test.mjs ../../tests/guided/*.test.mjs",
+    "test:seeds": "node src/challenge/gate/batch.mjs",
+    "typecheck": "tsc -p tsconfig.p0.json && tsc --noEmit",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@decode/core": "workspace:*",
+    "@decode/puzzle-sdk": "workspace:*",
+    "phaser": "3.90.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0",
+    "vite-plugin-singlefile": "2.3.4"
+  }
+}

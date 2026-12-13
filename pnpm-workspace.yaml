@@ -1,0 +1,7 @@
+packages:
+  - apps/web
+  - packages/core
+  - packages/puzzle-sdk
+
+allowBuilds:
+  esbuild: false

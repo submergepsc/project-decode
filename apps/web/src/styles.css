@@ -1,0 +1,145 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  --mono: "Cascadia Mono", Consolas, monospace;
+  --bg: #080f1b;
+  --panel: #0e1b2c;
+  --border: #233c54;
+  --accent: #60f6ff;
+  --text: #e4edf5;
+  --muted: #a5bbd0;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+#root {
+  width: min(100% - 8vw, 1760px);
+  margin: auto;
+  height: 100dvh;
+  min-height: 560px;
+  padding-bottom: 5vh;
+  display: grid;
+  grid-template-rows: clamp(76px, 11vh, 112px) 1fr;
+}
+
+header, .brand, .status, .controls, .meter, button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand { margin-right: auto; font: 700 20px var(--mono); letter-spacing: 0.08em; }
+.brand svg, .brand b, output { color: var(--accent); }
+.status { color: var(--muted); font-size: 14px; margin-right: 14px; }
+.status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.status[data-state="online"]::before { color: var(--accent); box-shadow: 0 0 10px currentColor; }
+.status[data-state="failed"] { color: #ffb5a9; }
+
+main {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+.viewport {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at center, #09789e42, transparent 54%),
+    radial-gradient(#30547470 0.85px, transparent 1px) center / 22px 22px,
+    #091525;
+}
+.viewport::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  --mark: linear-gradient(#5480a2, #5480a2);
+  background:
+    var(--mark) top left, var(--mark) top right, var(--mark) bottom left, var(--mark) bottom right,
+    var(--mark) left top, var(--mark) right top, var(--mark) left bottom, var(--mark) right bottom;
+  background-size: 18px 2px, 18px 2px, 18px 2px, 18px 2px, 2px 18px, 2px 18px, 2px 18px, 2px 18px;
+  background-repeat: no-repeat;
+}
+.region { position: absolute; top: 6%; left: 3.6%; pointer-events: none; }
+.chapter-link {
+  display: inline-flex; margin-top: 18px; gap: 25px; align-items: center; pointer-events: auto;
+  font-weight: 650; text-decoration: none; color: var(--bg); padding: 11px 19px;
+  border-radius: 5px; background: var(--accent); box-shadow: 0 0 30px #60f6ff20;
+}
+.chapter-link:hover, .chapter-link:focus-visible { background: #c5fcff; }
+.metro-link {
+  display:inline-flex; align-items:center; gap:18px; margin-left:12px; padding:10px 16px;
+  pointer-events:auto; font-weight:650; text-decoration:none; border-radius:5px;
+  color:#ffd497; background:#332714; border:1px solid #936d35;
+}
+.metro-link:hover,.metro-link:focus-visible { background:#513718; color:#fff2c4; }
+.lab-link,.zero-link {
+  display:inline-flex;width:max-content;gap:20px;align-items:center;pointer-events:auto;
+  padding:10px 16px;margin-top:10px;border-radius:5px;color:#9af5d3;background:#102921;
+  border:1px solid #47886e;font-weight:650;text-decoration:none;
+}
+.lab-link:hover,.lab-link:focus-visible {background:#1a4033;color:#cdffeb}
+.zero-link {color:#ffbdc1;background:#321920;border-color:#a95362}
+.zero-link:hover,.zero-link:focus-visible {color:#ffe2df;background:#57222c}
+.region {display:grid;grid-template-columns:max-content max-content;gap:10px 12px}
+.region>span,.region>h1 {grid-column:1/-1}
+.region>h1 {margin:0 0 6px}
+.region>a {width:auto;justify-content:space-between;margin:0;gap:12px;font-size:clamp(13px,1.15vw,18px)}
+.region>.challenge-link,.region>.bench-link,.region>.evidence-link {
+  display:flex; align-items:center; padding:10px 16px;
+  pointer-events:auto; font-weight:650; text-decoration:none; border-radius:5px;
+  color:#c4cfff; background:#19213b; border:1px solid #596ca3;
+}
+.challenge-link:hover,.challenge-link:focus-visible {background:#29365b;color:#ecf0ff}
+.region>.bench-link {color:#8cddff;background:#132939;border-color:#336783}
+.region>.bench-link:hover,.region>.bench-link:focus-visible {color:#d5f3ff;background:#1b4460}
+.region>.evidence-link {color:#ffdda7;background:#30241d;border-color:#9c6747}
+.region>.guided-link {display:flex;align-items:center;justify-content:space-between;padding:9px 12px;color:#113035;background:#b4f8de;border:1px solid #b8ffe6;pointer-events:auto;text-decoration:none;font-size:14px;font-weight:700;border-radius:4px}
+.region>.guided-link:hover,.region>.guided-link:focus-visible {background:#effff6}
+.region>.evidence-link:hover,.region>.evidence-link:focus-visible {color:#fff1c2;background:#513927}
+.viewport .region { z-index: 1; }
+.region span { font: 600 16px var(--mono); color: var(--accent); letter-spacing: 0.14em; }
+.region span::before {
+  content: "";
+  display: inline-block;
+  width: 23px;
+  height: 12px;
+  margin-right: 10px;
+  transform: skew(-28deg);
+  background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 8px);
+}
+h1 { margin: 8px 0 0; font-size: clamp(32px, 3.1vw, 58px); letter-spacing: 0.03em; }
+.scene { position: absolute; inset: 0; overflow: hidden; }
+canvas { display: block; }
+.placeholder { position: absolute; inset: 45% 0 auto; text-align: center; color: var(--muted); }
+.controls { padding: clamp(16px, 2.4vh, 28px) 3.6%; border-top: 1px solid var(--border); }
+.meter { margin-right: auto; color: var(--muted); font-size: 15px; }
+output { font: 600 24px var(--mono); letter-spacing: 0.08em; }
+
+button {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  padding: 0 21px;
+  height: 44px;
+  border: 1px solid #37546d;
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+}
+button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+button:disabled { opacity: 0.5; cursor: default; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+button:hover:enabled { color: var(--accent); border-color: var(--accent); }
+.language { height: 36px; font-size: 14px; padding: 0 13px; gap: 8px; }
+.send { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.send:hover:enabled { background: #a2faff; color: var(--bg); }

@@ -1,0 +1,49 @@
+{
+  "id": "P03",
+  "schemaVersion": 1,
+  "seed": 20261212,
+  "params": {
+    "size": 3,
+    "topology": "orthogonal",
+    "wrap": false
+  },
+  "initialState": [
+    "101",
+    "001",
+    "100"
+  ],
+  "expectedPolicy": "unique",
+  "canonicalAccepted": [
+    "B1 B2 A3"
+  ],
+  "rejected": [
+    {
+      "actions": [],
+      "errorCode": "LIGHTS_ON"
+    },
+    {
+      "actions": [
+        "B1",
+        "B2"
+      ],
+      "errorCode": "LIGHTS_ON"
+    },
+    {
+      "actions": [
+        "D1"
+      ],
+      "errorCode": "OUT_OF_RANGE"
+    }
+  ],
+  "replay": [
+    "B1",
+    "B2",
+    "A3"
+  ],
+  "expectedFinalState": [
+    "000",
+    "000",
+    "000"
+  ],
+  "resourceCost": 0
+}

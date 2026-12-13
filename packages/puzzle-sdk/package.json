@@ -1,0 +1,24 @@
+{
+  "name": "@decode/puzzle-sdk",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "development": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./examples": {
+      "types": "./src/examples.ts",
+      "development": "./src/examples.ts",
+      "default": "./dist/examples.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc -p tsconfig.build.json && node --test tests/*.test.mjs"
+  },
+  "dependencies": { "@decode/core": "workspace:*" },
+  "devDependencies": { "typescript": "^5.9.3" }
+}

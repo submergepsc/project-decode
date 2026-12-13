@@ -1,0 +1,77 @@
+/* The third edition can show any of the three maps. Keep the theme local
+   to the selected chapter, including focus and modal states. */
+html[data-sector=r03] {
+  --dc-a:#75e6ba;--dc-dim:#9fbfb4;--dc-line:#32564b;--dc-bg:#13241f;
+  background:#0b1513;color:#e5f5ed;
+}
+html[data-sector=r03] body {
+  background:radial-gradient(ellipse at 19% 0%,#25654e41,transparent 65%),
+    radial-gradient(ellipse at 94% 10%,#79569924,transparent 57%),#091311!important;
+}
+html[data-sector=r03] :is(button,input,summary):focus-visible,
+html[data-sector=r03] .dc-plain:focus-within {outline-color:#b6ffdd}
+.dc-shell[data-sector=r03] {
+  .dc-brand small,.dc-tally,.dc-tool[data-save=busy],.dc-row small,.dc-sub,.dc-hints>small {color:var(--dc-dim)}
+  .dc-tally strong {color:#acf3d2}
+  .dc-tally i,.dc-ruler i {background:#385e51}
+  .dc-tool,.dc-device-title p,.dc-result p,.dc-narrative,.dc-dialog p {color:#c3ded3}
+  .dc-plain {color:#d1ecde;background:#1b322b;border-color:#457160}
+  .dc-action {background:#7eebc0;color:#07231a;box-shadow:0 4px 16px #30cc8820}
+  .dc-action:hover:enabled {background:#b3f9dd;box-shadow:0 5px 22px #43ad902d}
+  .dc-tool:hover,.dc-tool[aria-pressed=true],.dc-plain:hover:enabled {color:#97ecc8;border-color:#589d83;background:#1a4134}
+  .dc-rail,.dc-work,.dc-manual,.dc-dialog {
+    background:linear-gradient(118deg,#182f28,#11221e 80%);
+    box-shadow:0 16px 40px #02090644;
+  }
+  .dc-rail {background:radial-gradient(ellipse at 100% 0%,#67318921,transparent 64%),#12231f}
+  .dc-dialog {color:#def9ed}
+  .dc-dialog::backdrop {background:#060d0ad9}
+  .dc-label {color:#bfadf4}
+  .dc-label i {background:repeating-linear-gradient(90deg,#c7b5ff 0 2px,transparent 2px 4px)}
+  .dc-chain {gap:9px;margin-bottom:18px;flex-grow:0}
+  .dc-chain button {padding:13px 12px;border-color:#2d493f;background:#11231e;font-size:14px}
+  .dc-chain span,.dc-chain b {color:#acccbc}
+  .dc-chain [data-stage=next],.dc-chain button:hover:enabled {color:#ddffed;background:#1b4535;border-color:#499c7b}
+  .dc-chain [data-stage=next] span,.dc-chain [data-stage=next] b {color:#8af1c5}
+  .dc-chain [data-stage=later] {color:#9fbbb2}
+  .dc-chain [data-stage=solved] b,.dc-result b {color:#96efcc}
+  .dc-chain [data-stage=assisted] b,.dc-result[data-result=assisted] b {color:#dbc6ff}
+  .dc-rail>.dc-action {margin-top:auto}
+  .dc-panel {
+    background-color:#0f211c;
+    background-image:radial-gradient(ellipse at 50% 28%,#3379602b,transparent 76%),radial-gradient(#83cfb334 .9px,transparent 1px);
+  }
+  .dc-manual ol,.dc-hints p {color:#c5ded4}
+  .dc-manual li::marker {color:#85c8ac}
+  .dc-ruler i[data-lit=true] {background:#c1abff}
+  .dc-result {background:#1c372e}
+  .dc-result[data-result=assisted] {background:#2c2641}
+  .dc-review>div {background:#0c1a17}
+}
+.dc-shell .dc-bar .dc-chapter[data-chapter=r01] {background:#152b31;border-color:#35535a;color:#b2e6e6}
+.dc-shell .dc-bar .dc-chapter[data-chapter=r01] span {color:#77d4c7}
+.dc-shell .dc-bar .dc-chapter[data-chapter=r02] {background:#332715;color:#ffdb9c;border-color:#78552c}
+.dc-shell .dc-bar .dc-chapter[data-chapter=r02] span {color:#efb855}
+.dc-shell .dc-bar .dc-chapter[data-chapter=r03] {background:#162e26;border-color:#41715f;color:#b4ebd5}
+.dc-shell .dc-bar .dc-chapter[data-chapter=r03] span {color:#84ddba}
+.dc-bar .dc-chapter:hover:enabled {filter:brightness(1.25)}
+@media(max-height:790px) {
+  .dc-shell[data-sector=r03] .dc-chain button {padding:10px}
+  .dc-shell[data-sector=r03] .dc-manual {padding:14px 16px}
+  .dc-shell[data-sector=r03] .dc-manual li {margin-bottom:6px}
+  .dc-shell[data-sector=r03] .dc-panel {min-height:300px}
+}
+@media(max-width:1340px) {
+  .dc-bar {gap:8px}
+  .dc-bar .dc-brand {margin-right:5px;letter-spacing:.06em}
+  .dc-bar .dc-chapter {padding-inline:10px;gap:7px;font-size:13px}
+}
+@media(max-width:1190px) {
+  .dc-bar {gap:5px}
+  .dc-bar .dc-brand {font-size:15px;margin-right:3px}
+  .dc-bar .dc-brand small {letter-spacing:.14em}
+  .dc-bar .dc-tally {gap:5px;font-size:12px}
+  .dc-bar .dc-tally strong {font-size:14px}
+  .dc-bar .dc-tool,.dc-bar .dc-chapter {padding-inline:6px;font-size:12px}
+  .dc-bar .dc-chapter span {font-size:12px}
+}

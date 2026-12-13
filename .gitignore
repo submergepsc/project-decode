@@ -1,0 +1,13 @@
+node_modules/
+dist/
+apps/web/offline/
+*.tsbuildinfo
+
+.env*
+*.pem
+*.key
+*.pfx
+*.log
+Decode-R*.json
+references/
+.submit-decode-*/

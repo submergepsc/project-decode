@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>证据室 · 解码协议</title>
+</head><body>
+<div class="room">
+  <header class="mast">
+    <svg class="logo" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M2 11V6h14l4 5h22v27H2V11h40"/><path d="m12 29 9-8 10 6"/><g fill="#0c2432"><circle cx="12" cy="29" r="3"/><circle cx="21" cy="21" r="3"/><circle cx="31" cy="27" r="3"/></g></svg>
+    <div><div class="badge">PROJECT : DECODE</div><h1 data-word="证据室|Evidence room"></h1></div>
+    <nav><button class="tab" data-slot="demo" data-word="独立演练|Practice"></button><button class="tab" data-slot="case" data-word="我的章节档案|Campaign files"></button></nav>
+    <span class="grow"></span>
+    <small data-save role="status"></small>
+    <button class="action hot" data-import data-word="导入章节存档|Read chapter saves"></button>
+    <button class="action" data-lang></button>
+  </header>
+  <section class="brief">
+    <div><small data-sector-title></small><h2 data-name></h2></div>
+    <p data-synopsis></p>
+  </section>
+  <main>
+    <aside class="shelf">
+      <div class="line"><h2 data-word="档案库|Archives"></h2><code data-count></code></div>
+      <input data-search type="search" autocomplete="off">
+      <div class="filters"><select data-chapter></select><select data-group-filter></select></div>
+      <button class="action" data-clear-filter hidden data-word="清除筛选|Clear filters"></button>
+      <div class="books"></div>
+    </aside>
+    <section class="board">
+      <div class="tools">
+        <label for="kind" data-word="关系|Link"></label><select data-kind id="kind"></select>
+        <span class="grow"></span>
+        <button class="action" data-undo data-word="撤销|Undo"></button>
+        <button class="action" data-redo data-word="重做|Redo"></button>
+        <button class="action" data-layout data-word="整理布局|Arrange"></button>
+        <button class="action" data-ledger data-word="关系清单|All links"></button>
+      </div>
+      <div class="chart"></div>
+      <div data-notice role="status"></div>
+    </section>
+    <aside class="reader">
+      <section class="paper">
+        <div class="line"><h2 data-word="档案详情|Record"></h2><code data-id></code></div>
+        <h3 data-title></h3>
+        <p data-description></p>
+        <div class="tags"></div>
+        <div class="line edit"><label for="group" data-word="分组|Group"></label><select data-group id="group"></select></div>
+        <button class="action" data-download data-word="下载本档案 TXT|Save record as TXT"></button>
+      </section>
+      <section class="links">
+        <div class="line"><h2 data-word="涉及本档案|Linked records"></h2><code data-related></code></div>
+        <div data-neighbors></div>
+      </section>
+    </aside>
+  </main>
+</div>
+<dialog id="import">
+  <div class="line"><h2 data-word="从章节存档提取已获档案|Read earned records from saves"></h2><button class="action" data-close data-word="关闭|Close"></button></div>
+  <ol>
+    <li data-word="先在原章节点「本地存档」→「导出存档」。每章各导出一份。|In each chapter, open Local save and export its JSON backup."></li>
+    <li data-word="选择 1 到 4 份章节 JSON。只在本地读取，校验后合并已获档案，不修改章节进度。|Select 1–4 chapter JSON files. Only earned records are merged locally; campaign progress stays unchanged."></li>
+    <li data-word="证据室只记档案编号、位置、分组和关系。导入较早的存档不会删除已有档案。|Only IDs, layout, groups and links are retained. Earlier saves cannot remove records."></li>
+  </ol>
+  <input type="file" data-files accept=".json,application/json" multiple>
+  <div data-preview role="status"></div>
+  <button class="action hot" data-confirm disabled data-word="加入我的章节档案|Add to campaign files"></button>
+</dialog>
+<dialog id="ledger">
+  <div class="line"><h2 data-word="全部关系|All links"></h2><button class="action" data-close data-word="关闭|Close"></button></div>
+  <p data-word="以下是你为本案建立的关系，不受当前筛选影响。仅记录推测，不标记对错。|All your links for this board, including filtered records. Hypotheses are not graded."></p>
+  <div data-summary></div>
+  <button class="action" data-report data-word="下载关系清单 TXT|Save links as TXT"></button>
+</dialog>
+<script type="module" src="./src/evidence/main.ts"></script>
+</body></html>

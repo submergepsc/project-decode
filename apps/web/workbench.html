@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>数据流工作台 · 解码协议</title>
+</head>
+<body>
+<div class="desk">
+  <header class="titlebar">
+    <svg class="mark" viewBox="0 0 42 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M4 7h10v10H4zm24 0h10v10H28zM16 28h10v10H16zM9 17v6h24v-6M21 23v5M14 12h14"/></svg>
+    <div><span class="tag">PROJECT : DECODE</span><h1 data-w="数据流工作台|Dataflow bench"></h1></div>
+    <span class="flex"></span>
+    <span class="saving" data-save role="status"></span>
+    <button class="btn" data-import data-w="导入 JSON|Import JSON"></button>
+    <button class="btn" data-export data-w="导出 JSON|Export JSON"></button>
+    <button class="btn" data-lang></button>
+  </header>
+  <nav class="trays"></nav>
+  <div class="bar">
+    <button class="btn" data-undo data-w="撤销|Undo"></button>
+    <button class="btn" data-redo data-w="重做|Redo"></button>
+    <button class="btn" data-reset data-w="还原起始图|Restore starter"></button>
+    <button class="btn" data-clear data-w="清空画布|Clear graph"></button>
+    <span class="flex"></span><span class="quota"></span>
+    <button class="btn" data-stop hidden data-w="停止|Cancel"></button>
+    <button class="btn run" data-run data-w="▶ 执行预览|▶ Run preview"></button>
+    <button class="btn primary" data-check data-w="验证全部用例|Check all cases"></button>
+  </div>
+  <main>
+    <aside class="tray">
+      <div class="row"><h2 data-w="节点库|Node library"></h2><span class="count"></span></div>
+      <input type="search" data-search autocomplete="off">
+      <div class="list"></div>
+    </aside>
+    <section class="workspace">
+      <div class="canvas"></div>
+      <div class="console" aria-live="polite">
+        <div class="row"><h2 data-w="运行结果|Results"></h2><span class="result" data-status></span></div>
+        <div class="outputs" data-values></div>
+      </div>
+    </section>
+    <aside class="right">
+      <section class="mission">
+        <div class="row"><h2 data-mission></h2><span data-best></span></div>
+        <p data-goal></p>
+        <div class="examples"></div>
+        <div class="row hints"><button class="btn" data-hint></button><button class="btn" data-cases data-w="查看用例|Test cases"></button></div>
+        <p class="help" data-clue hidden></p>
+      </section>
+      <section class="inspector">
+        <div class="row"><h2 data-w="节点属性|Inspector"></h2><code data-id></code></div>
+        <p data-node-name></p>
+        <p data-help></p>
+        <form class="edit">
+          <label for="parameter" data-w="参数|Parameter"></label>
+          <textarea spellcheck="false" id="parameter" rows="2" data-param></textarea>
+          <button type="submit" class="btn" data-apply data-w="应用参数|Apply changes"></button>
+        </form>
+        <div data-ports></div>
+        <div class="row"><button class="btn" data-promote data-w="移为第一输出|Make first output"></button><button class="btn danger" data-delete data-w="删除节点|Delete node"></button></div>
+      </section>
+    </aside>
+  </main>
+</div>
+<dialog id="files">
+  <div class="row"><h2 data-w="导入流程图|Import a graph"></h2><button class="btn" data-close data-w="关闭|Close"></button></div>
+  <p data-w="选择 JSON 文件或粘贴图数据。只导入节点与连线，不含解题记录。|Choose a JSON file or paste a graph. Progress is not included."></p>
+  <input type="file" accept=".json,application/json" data-file>
+  <textarea data-json rows="10" spellcheck="false" aria-label="Graph JSON"></textarea>
+  <div class="summary" data-validation role="status"></div>
+  <div class="row"><button class="btn" data-parse data-w="检查草稿|Validate draft"></button><button class="btn primary" data-adopt data-w="采用流程（可撤销）|Use graph (undoable)"></button></div>
+</dialog>
+<dialog id="details">
+  <div class="row"><h2 data-w="验收用例|Test cases"></h2><button class="btn" data-close data-w="关闭|Close"></button></div>
+  <p data-w="验证会替换下列源节点的输入，不改动画布。按输出端编号依次比较，不限制接线方法。|Verification substitutes each input without changing the graph. Results are compared in terminal order, not by wiring."></p>
+  <div data-tests></div>
+</dialog>
+<script type="module" src="./src/workbench/main.ts"></script>
+</body>
+</html>

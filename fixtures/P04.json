@@ -1,0 +1,14 @@
+{
+  "id": "P04",
+  "rule": "(A XOR B) AND C = 1",
+  "expected": [
+    "011",
+    "101"
+  ],
+  "rejected": [
+    "111",
+    "000"
+  ],
+  "solutionPolicy": "multiple",
+  "count": 2
+}

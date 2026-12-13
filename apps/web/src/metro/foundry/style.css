@@ -1,0 +1,70 @@
+.foundry-panel {
+  --foundry-edge: #584331;
+  --foundry-dim: #c9b79b;
+  --foundry-signal: #ffcd76;
+  --foundry-paper: #fff2d8;
+  color: var(--foundry-paper);
+  text-align: left;
+  background: repeating-linear-gradient(115deg, transparent 0 12px, #1b140d 13px 15px), #211810;
+  padding: 11px;
+  border: 1px solid var(--foundry-edge);
+  border-radius: 7px;
+  min-width: 0;
+}
+.foundry-header { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline; gap: 6px; padding-bottom: 9px; border-bottom: 1px solid var(--foundry-edge); margin-bottom: 9px; }
+.foundry-header code, .foundry-panel small { font: 650 11px ui-monospace, Consolas, monospace; color: var(--foundry-dim); letter-spacing: .045em; }
+.foundry-header strong { color: var(--foundry-signal); font-size: 13px; }
+.foundry-panel button {
+  color: var(--foundry-paper); border: 1px solid #67503a; background: #302217;
+  border-radius: 4px; padding: 5px 8px; font: inherit; font-size: 13px; min-height: 32px;
+  min-width: 0; margin: 0; box-shadow: none; cursor: pointer;
+}
+.foundry-panel button:hover:not(:disabled) { border-color: var(--foundry-signal); color: var(--foundry-signal); }
+.foundry-panel button:focus-visible { outline: 2px solid #fff1ca; outline-offset: 2px; }
+.foundry-panel button:disabled { opacity: .72; cursor: default; }
+.foundry-panel button[aria-pressed='true'] { background: #53391e; color: #ffe4a5; border-color: var(--foundry-signal); box-shadow: inset 0 -2px var(--foundry-signal); }
+.foundry-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin: 5px 0 9px; }
+.foundry-separator { color: var(--foundry-dim); margin: 0 3px; }
+.foundry-banks { display: grid; gap: 5px; }
+.foundry-bank { display: grid; grid-template-columns: minmax(40px, 65px) minmax(0, 1fr); gap: 4px; align-items: center; }
+.foundry-bank > span { color: var(--foundry-dim); font-size: 11px; }
+.foundry-slots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.foundry-panel .foundry-cell { display: grid; justify-items: center; gap: 1px; min-height: 46px; padding: 3px 0; background: #1e190f; border-style: dashed; }
+.foundry-panel .foundry-cell[data-occupied='true'] { background: #3b2917; border-style: solid; }
+.foundry-panel .foundry-cell[data-pinned='true'] { border-color: #968069; background: repeating-linear-gradient(-45deg, #382214 0 5px, #2c1f17 5px 10px); }
+.foundry-cell b { font: 730 14px ui-monospace, Consolas, monospace; }
+.foundry-page-tools { margin-top: 8px; }
+.foundry-page-tools strong { margin-left: 4px; color: var(--foundry-signal); }
+.foundry-note { color: var(--foundry-dim); font-size: 13px; min-height: 18px; margin: 9px 0 0; }
+.foundry-note[data-alert='true'] { color: #ffd19b; }
+.foundry-stack-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(100px, .78fr) minmax(0, 1fr); gap: 7px; }
+.foundry-terminal { border: 1px solid var(--foundry-edge); border-radius: 5px; padding: 7px; background: #20170f; min-width: 0; }
+.foundry-terminal h3 { color: var(--foundry-paper); font-size: 13px; margin: 0 0 7px; }
+.foundry-terminal h3 small { float: right; }
+.foundry-token-row { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; margin-bottom: 5px; }
+.foundry-token { padding: 3px 5px; min-width: 21px; display: inline-flex; justify-content: center; color: var(--foundry-dim); border: 1px solid #604831; border-radius: 3px; background: #312217; font: 700 12px ui-monospace, Consolas, monospace; }
+.foundry-token[data-state='next'], .foundry-rack-slot[data-top='true'] { color: #fff1ca; border-color: var(--foundry-signal); outline: 1px solid var(--foundry-signal); }
+.foundry-token[data-state='done'] { background: #24291c; border-color: #77835f; color: #c5d4a8; }
+.foundry-token[data-state='blocked'] { color: #ffe4a5; border-style: dashed; }
+.foundry-rack-slot { display: flex; align-items: center; justify-content: space-between; min-height: 25px; gap: 4px; border: 1px solid var(--foundry-edge); margin-top: 4px; padding: 1px 5px; border-radius: 3px; background: #392513; }
+.foundry-rack-slot[data-empty='true'] { background: transparent; border-style: dashed; }
+.foundry-dock { margin-bottom: 6px; }
+.foundry-dock:last-child { margin-bottom: 0; }
+.foundry-jobs { display: grid; gap: 5px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 7px; }
+.foundry-jobs button { display: grid; justify-items: start; gap: 1px; text-align: left; }
+.foundry-jobs button > span, .foundry-lanes .foundry-token-row > span:last-child { color: var(--foundry-dim); font-size: 11px; }
+.foundry-jobs button[data-stage='done'] { background: #293020; border-color: #748453; }
+.foundry-jobs button[data-stage='queued'] { border-style: dashed; }
+.foundry-lanes { display: grid; gap: 5px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.foundry-clock ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; gap: 1px 4px; padding: 0; margin: 0 0 5px; }
+.foundry-clock li { display: flex; align-items: baseline; gap: 4px; }
+.foundry-clock li code { font-size: 11px; white-space: nowrap; }
+@media (max-width: 690px) {
+  .foundry-stack-grid, .foundry-lanes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foundry-clock { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  .foundry-panel { padding: 7px; }
+  .foundry-jobs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .foundry-bank { grid-template-columns: 35px minmax(0, 1fr); }
+}

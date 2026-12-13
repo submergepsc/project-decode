@@ -1,0 +1,99 @@
+.zero-recovery {
+  --zr-ink:#f3e6ea; --zr-muted:#c4a9b3; --zr-accent:#ff8594; --zr-line:#713643;
+  --zr-glass:#20161b; --zr-deep:#100d12; --zr-ready:#edcbad;
+  min-width:0; color:var(--zr-ink); border:1px solid var(--zr-line); padding:clamp(9px,1.2vw,19px);
+  background:repeating-linear-gradient(120deg,transparent 0 35px,#a9586c1a 36px 37px),
+    radial-gradient(ellipse at 50% 0,#41252e 0,transparent 64%),#121017;
+  box-shadow:inset 0 0 28px #08070b; font-variant-numeric:tabular-nums;
+}
+.zero-recovery * {box-sizing:border-box}
+.zero-recovery .zr-head, .zero-recovery .zr-band {
+  display:flex; align-items:center; justify-content:space-between; gap:5px; flex-wrap:wrap;
+  color:var(--zr-muted); font-size:10px; font-weight:760; letter-spacing:.11em;
+}
+.zero-recovery .zr-head {padding-bottom:7px; margin-bottom:8px; border-bottom:1px solid var(--zr-line)}
+.zero-recovery .zr-head strong {color:var(--zr-accent); font:750 12px ui-monospace,Consolas,monospace}
+.zero-recovery button {
+  min-width:0; height:auto; min-height:26px; display:grid; align-items:center; padding:4px 6px;
+  border:1px solid var(--zr-line); border-radius:3px; background:#261a22; color:var(--zr-ink);
+  cursor:pointer; text-align:left;
+}
+.zero-recovery button:hover:enabled {color:var(--zr-ink); background:#452632; border-color:var(--zr-accent)}
+.zero-recovery button:focus-visible {outline:2px solid var(--zr-ready); outline-offset:2px}
+.zero-recovery button:disabled {opacity:.8; cursor:default}
+.zero-recovery button[aria-pressed="true"], .zero-recovery button[data-queued="true"] {
+  background:#492833; border-color:var(--zr-accent); box-shadow:inset 2px 0 var(--zr-accent); opacity:1;
+}
+.zero-recovery .zr-archive {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px;
+}
+.zero-recovery .zr-bank {
+  display:grid; grid-template-rows:auto 1fr auto; gap:4px; min-width:0;
+  border:1px solid var(--zr-line); padding:6px; background:#171018d9;
+}
+.zero-recovery .zr-bank > b {font:750 11px ui-monospace,Consolas,monospace; color:var(--zr-accent)}
+.zero-recovery .zr-bank p {margin:0; font-size:10px; line-height:1.27; color:var(--zr-muted); overflow-wrap:anywhere}
+.zero-recovery .zr-bank [role="group"] {display:grid; gap:3px}
+.zero-recovery .zr-bank button {grid-template-columns:13px minmax(0,1fr); gap:3px; min-height:24px; padding:3px 4px}
+.zero-recovery .zr-bank button strong {font:750 11px ui-monospace,Consolas,monospace; color:var(--zr-accent)}
+.zero-recovery .zr-bank button code {font:600 10px/1.15 ui-monospace,Consolas,monospace; overflow-wrap:anywhere}
+.zero-recovery .zr-route {margin-top:8px; min-width:0; border:1px solid var(--zr-line); padding:5px 6px; background:#1b121ba6}
+.zero-recovery .zr-band button {font-size:9px; line-height:1.12; min-height:22px; padding:3px 5px}
+.zero-recovery .zr-graph {
+  position:relative; width:100%; min-width:0; height:clamp(92px,10vw,138px); margin:4px 0 0;
+}
+.zero-recovery .zr-graph > svg {
+  display:block; position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+  color:#c18190; overflow:visible;
+}
+.zero-recovery .zr-graph line {stroke:#9a606f; stroke-width:1.25px; vector-effect:non-scaling-stroke}
+.zero-recovery .zr-graph line[data-queued="true"] {stroke:#f58a9c}
+.zero-recovery .zr-graph button {
+  position:absolute; transform:translate(-50%,-50%); text-align:center; white-space:normal;
+  width:clamp(35px,12%,84px); padding:4px 2px; place-items:center; min-height:31px; gap:1px;
+}
+.zero-recovery .zr-graph button b {font:750 12px ui-monospace,Consolas,monospace; color:var(--zr-accent)}
+.zero-recovery .zr-graph button sup {margin-left:2px; color:var(--zr-ink); font-size:8px}
+.zero-recovery .zr-graph button small {font-size:clamp(7px,.73vw,10px); line-height:1.1; overflow-wrap:anywhere; color:var(--zr-muted)}
+.zero-recovery .zr-slots {
+  list-style:none; margin:4px 0 0; padding:0; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px;
+}
+.zero-recovery .zr-slots li {
+  min-height:24px; padding:3px 2px; display:flex; align-items:center; justify-content:center; gap:4px;
+  background:var(--zr-deep); border:1px dashed var(--zr-line); font-family:ui-monospace,Consolas,monospace;
+}
+.zero-recovery .zr-slots li:not([data-value="."]) {border-style:solid; border-color:#ab6374; color:var(--zr-accent)}
+.zero-recovery .zr-slots li small {font-size:9px; color:var(--zr-muted)}
+.zero-recovery .zr-slots li b {font-size:12px}
+.zero-recovery .zr-seal {
+  margin-top:6px; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+  gap:6px; padding:5px 7px; border:1px solid var(--zr-line); background:#1e151d;
+}
+.zero-recovery .zr-seal span {color:var(--zr-accent); font-size:10px; letter-spacing:.09em; font-weight:760}
+.zero-recovery .zr-seal p, .zero-recovery .zr-feedback {margin:2px 0 0; font-size:10px; color:var(--zr-muted); line-height:1.35}
+.zero-recovery .zr-feedback {margin-top:6px; min-height:1.35em}
+.zero-recovery .zr-feedback[data-ready="true"] {color:var(--zr-ready)}
+.zero-recovery .zr-dials {display:flex; gap:5px}
+.zero-recovery .zr-dials > div {display:flex; align-items:center; gap:4px}
+.zero-recovery .zr-dials button {padding:3px 5px; min-height:22px; font:750 13px ui-monospace,Consolas,monospace}
+.zero-recovery .zr-dials output {display:block; min-width:12px; text-align:center; font:750 18px ui-monospace,Consolas,monospace; color:var(--zr-accent)}
+.zero-recovery .zr-bank button code {font-size:12px;letter-spacing:.035em}
+.zero-recovery .zr-bank p,.zero-recovery .zr-seal p,.zero-recovery .zr-feedback {font-size:11px}
+.zero-recovery .zr-graph button small {font-size:11px}
+@media(max-height:790px) and (min-width:1100px) {
+  .dc-shell:has(.zero-recovery) .dc-bar {height:58px;margin-bottom:10px}
+  .dc-machine:has(.zero-recovery) .dc-device-title {margin-bottom:9px}
+  .dc-machine:has(.zero-recovery) .dc-device-title h1 {margin-top:3px}
+  .dc-machine:has(.zero-recovery) .dc-controls {padding-block:7px}
+  .dc-panel:has(.zero-recovery) {padding:8px}
+  .zero-recovery {padding:9px}
+  .zero-recovery .zr-head {padding-bottom:3px;margin-bottom:5px}
+  .zero-recovery .zr-graph {height:92px;margin-top:2px}
+  .zero-recovery .zr-graph button {min-height:30px;padding-block:2px}
+  .zero-recovery .zr-bank button {padding-block:2px}
+}
+@media(max-width:570px) {
+  .zero-recovery .zr-archive {grid-template-columns:1fr}
+  .zero-recovery .zr-bank [role="group"] {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .zero-recovery .zr-graph button small {display:none}
+}

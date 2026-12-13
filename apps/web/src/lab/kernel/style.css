@@ -1,0 +1,79 @@
+.lab-kernel {
+  --lk-bg:#0a131c; --lk-surface:#111e2c; --lk-line:#36545f; --lk-ink:#dfebe9;
+  --lk-muted:#a8bfcc; --lk-mint:#86e3ca; --lk-purple:#c6b3ff; --lk-deep:#182437;
+  min-width:0; color:var(--lk-ink); border:1px solid var(--lk-line);
+  padding:clamp(11px,1.2vw,18px);
+  background:radial-gradient(ellipse at left top,#193d3c 0,transparent 55%),
+    radial-gradient(ellipse at bottom right,#2b2344 0,transparent 50%), var(--lk-bg);
+  box-shadow:inset 0 0 30px #0509118f; font-variant-numeric:tabular-nums;
+}
+.lab-kernel * {box-sizing:border-box}
+.lab-kernel .lk-header, .lab-kernel .lk-label {
+  display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;
+  color:var(--lk-muted); font-size:10px; font-weight:780; letter-spacing:.11em; line-height:1.15;
+}
+.lab-kernel .lk-header {border-bottom:1px solid var(--lk-line); padding-bottom:8px; margin-bottom:9px}
+.lab-kernel .lk-header strong {color:var(--lk-mint); font:700 13px ui-monospace,Consolas,monospace}
+.lab-kernel button {
+  min-width:0; min-height:32px; height:auto; padding:5px 7px; display:grid; align-content:center; gap:3px;
+  background:var(--lk-surface); border:1px solid var(--lk-line); color:var(--lk-ink);
+  border-radius:3px; text-align:left; cursor:pointer;
+}
+.lab-kernel button:hover:enabled {color:var(--lk-ink); background:#1b323b; border-color:var(--lk-mint)}
+.lab-kernel button:focus-visible {outline:2px solid var(--lk-purple); outline-offset:2px}
+.lab-kernel button:disabled {cursor:default; opacity:.8}
+.lab-kernel button[aria-pressed="true"], .lab-kernel button[data-patched="true"] {
+  border-color:var(--lk-mint); background:#1b383d; box-shadow:inset 3px 0 var(--lk-mint);
+}
+.lab-kernel button.lk-clear {font-size:10px; line-height:1.15; min-height:24px; letter-spacing:0; padding:3px 6px}
+.lab-kernel .lk-offline {margin:0 0 9px; font-size:11px; color:var(--lk-muted)}
+.lab-kernel .lk-route-board {display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1fr); gap:8px}
+.lab-kernel .lk-tray {
+  display:grid; align-content:start; gap:6px; min-width:0; padding:8px; background:#0e162389; border:1px solid var(--lk-line);
+}
+.lab-kernel .lk-packets, .lab-kernel .lk-route-list {display:grid; gap:4px}
+.lab-kernel .lk-packets button {
+  grid-template-columns:minmax(0,1fr) auto; align-items:center; min-height:45px;
+  column-gap:6px; padding:4px 7px;
+}
+.lab-kernel .lk-packets button small {
+  grid-column:1 / -1; color:var(--lk-muted); font-size:10px; overflow-wrap:anywhere; line-height:1.1;
+}
+.lab-kernel .lk-packets button b, .lab-kernel .lk-route-list code {font:650 12px ui-monospace,Consolas,monospace; white-space:nowrap}
+.lab-kernel .lk-packets button code {color:var(--lk-purple); font:700 12px ui-monospace,Consolas,monospace}
+.lab-kernel .lk-route-list button {min-height:29px; grid-template-columns:24px minmax(0,1fr); align-items:center}
+.lab-kernel .lk-route-list button strong {color:var(--lk-mint); font:750 13px ui-monospace,Consolas,monospace}
+.lab-kernel .lk-route-list code b {color:var(--lk-purple)}
+.lab-kernel .lk-foot {margin-top:8px; min-width:0; border-top:1px solid var(--lk-line); padding-top:6px}
+.lab-kernel .lk-foot p {margin:0; overflow-wrap:anywhere; color:var(--lk-muted); font-size:11px; line-height:1.35}
+.lab-kernel .lk-foot p + p {margin-top:3px}
+.lab-kernel .lk-foot p[data-ready="true"] {color:var(--lk-mint)}
+.lab-kernel .lk-source {
+  display:flex; flex-wrap:wrap; align-items:center; gap:7px 12px; padding:4px 7px; margin-bottom:8px;
+  background:#111929d1; border:1px solid var(--lk-line); color:var(--lk-muted);
+}
+.lab-kernel .lk-source span {font-size:9px; font-weight:760; letter-spacing:.08em}
+.lab-kernel .lk-source code {font:750 16px ui-monospace,Consolas,monospace; color:var(--lk-mint)}
+.lab-kernel .lk-source small {margin-left:auto; font-size:9px}
+.lab-kernel .lk-stages {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; margin-top:4px}
+.lab-kernel .lk-stages button {padding:4px; min-height:51px; gap:2px}
+.lab-kernel .lk-stages button small,.lab-kernel .lk-stages button span {
+  font-size:9px; line-height:1.16; color:var(--lk-muted); overflow-wrap:anywhere;
+}
+.lab-kernel .lk-stages button b {color:var(--lk-purple); font:750 14px ui-monospace,Consolas,monospace}
+.lab-kernel .lk-card-title {margin-top:8px}
+.lab-kernel .lk-cards {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,119px),1fr)); gap:4px; margin-top:4px}
+.lab-kernel .lk-cards button {padding:4px 5px; min-height:58px; gap:2px}
+.lab-kernel .lk-cards button[data-used="true"] {border-color:#8177a8; background:#26243b}
+.lab-kernel .lk-cards button small {
+  color:var(--lk-muted); font-size:8px; line-height:1.1; letter-spacing:.06em; text-transform:uppercase;
+}
+.lab-kernel .lk-cards button small b {color:var(--lk-purple); padding-right:3px; font-size:10px}
+.lab-kernel .lk-cards button span {color:var(--lk-ink); font-size:9px; line-height:1.14; overflow-wrap:anywhere}
+.lab-kernel .lk-cards button code {
+  color:var(--lk-mint); white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.13; font:600 10px ui-monospace,Consolas,monospace;
+}
+@media(max-width:610px) {
+  .lab-kernel .lk-route-board {grid-template-columns:1fr}
+  .lab-kernel .lk-cards {grid-template-columns:repeat(auto-fit,minmax(min(100%,94px),1fr))}
+}
