@@ -17,8 +17,9 @@ const editions = new Map([['offline','play.html'],['metro','metro.html'],['lab',
 export default defineConfig(({ mode }) => {
   // Local-only opt-in build. Do not put the debug picker in the normal dist, web navigation, or game entries.
   const inspection = mode === 'local-debug'
-  const single = inspection ? 'debug.html' : editions.get(mode)
-  const prior = single && !inspection && mode !== 'guided'
+  const trial = mode === 'map-playtest'
+  const single = inspection ? 'debug.html' : trial ? 'playtest.html' : editions.get(mode)
+  const prior = single && !inspection && !trial && mode !== 'guided'
   return {
     plugins: single ? [viteSingleFile(), ...(prior ? [keepFirstEdition(single)] : [])] : [],
     build: {

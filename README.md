@@ -16,6 +16,8 @@ pnpm --filter @decode/web run build:local-debug
 
 用桌面 Chrome 直接打开构建产生的单页，不需要服务器。
 
+地图试玩版：另运行 `pnpm --filter @decode/web run build:map-playtest`，打开 `apps/web/offline/playtest.html`。可以沿原地图推进主线，也可从地图上的「试玩跳关」直接进入任意一关。跳关不计入主线，刷新后试玩进度清空。
+
 | 入口 | 用途 |
 | --- | --- |
 | `apps/web/offline/guided.html` | 新手版。保留地图、分章存档和免费讲解。 |

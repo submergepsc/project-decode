@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import type { ComponentType } from 'react'
 import { createRoot } from 'react-dom/client'
 import type { Device, Pair, Completion } from './device'
 import type { Route } from './engine/run'
@@ -32,6 +33,20 @@ const count = (run: Run, result?: Completion) => Object.values(run.tracks).filte
 type Saving = 'busy' | 'saved' | 'failed' | 'conflict'
 type Page = 'map' | 'device' | 'ending'
 type Overlay = 'archives' | 'save' | 'restart' | 'import'
+export type TrialPickerProps = {
+  chapters: readonly Chapter[]
+  lang: Run['lang']
+  onJump: (id: string) => void
+  onClose: () => void
+}
+type Trial = {
+  Picker: ComponentType<TrialPickerProps>
+  chapters: readonly Chapter[]
+  direct: boolean
+  remember: (run: Run) => void
+  jump: (id: string, lang: Run['lang']) => void
+  map: (lang: Run['lang']) => void
+}
 
 function exportRun(run: Run, sector: Route['sector']) {
   const a = document.createElement('a')
@@ -42,8 +57,9 @@ function exportRun(run: Run, sector: Route['sector']) {
   window.setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
 
-function App({ initial, revision, note, blocked, chapter: config, others, change, guide }: {
+function App({ initial, revision, note, blocked, chapter: config, others, change, guide, trial }: {
   guide: Handbook | undefined
+  trial?: Trial
   chapter: Chapter; others: readonly Chapter[]; change: (target: Chapter, lang: Run['lang'])=>void
   initial: Run; revision: number; note: Pair | null; blocked: boolean
 }) {
@@ -52,7 +68,8 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
   const code = sector.toUpperCase()
   const get = (id: string) => devices.find(d=>d.id===id)!
   const [run,setRun] = useState(initial)
-  const [page,setPage] = useState<Page>('map')
+  const [page,setPage] = useState<Page>(trial?.direct ? 'device' : 'map')
+  const [picking,pick] = useState(false)
   const [overlay,show] = useState<Overlay | null>(null)
   const [error,report] = useState<Pair | null>(null)
   const [message,notify] = useState<Pair | null>(note)
@@ -85,6 +102,7 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
   function saveRun(nextRun: Run) {
     if (nextRun === run) return
     setRun(nextRun)
+    if (trial) { trial.remember(nextRun); return }
     const slot=storage.current
     if (slot.blocked) return
     status('busy')
@@ -111,10 +129,14 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
     playCue('open'); report(null); setPage('device')
     if (run.current!==id) saveRun({...run,current:id})
   }
-  function home(){show(null);report(null);setPage('map')}
+  function home(){
+    if (trial?.direct) { trial.map(lang); return }
+    show(null);report(null);setPage('map')
+  }
   function ending(){if(!next){playCue('finale');setPage('ending')}}
   function submit(value:string,result:Completion='solved') {
-    if (track.result || (result==='assisted' && track.hints!==6) || !unlocked(run,d.id,route)) return
+    if (track.result || (result==='assisted' && (track.hints!==6 || trial?.direct)) ||
+      (!trial?.direct && !unlocked(run,d.id,route))) return
     const checked=verify(d.id,value)
     if (checked!==true){report(checked);playCue('error');return}
     const final=d.solvedDraft?.(value)??value
@@ -148,7 +170,7 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
     disableAudio()
     change(other, lang)
   }
-  return <div className="dc-shell" data-sector={sector} data-full={fullEdition || undefined} data-guided={guide?true:undefined}>
+  return <div className="dc-shell" data-sector={sector} data-full={fullEdition || undefined} data-guided={guide?true:undefined} data-playtest={trial?(trial.direct?'jump':'campaign'):undefined}>
     <header className="dc-bar">
       <div className="dc-brand"><svg viewBox="0 0 36 36" width="34" aria-hidden="true">
         <path d="M18 1 34 10v16L18 35 2 26V10Z M18 7 28 13v10L18 29 8 23V13Z" fill="currentColor" fillRule="evenodd"/>
@@ -160,11 +182,16 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
           className="dc-chapter dc-plain" onClick={()=>travel(other)}>
           <span>{other.route.sector.toUpperCase()}</span> {l(other.name)} ↗
         </button>)}
+      {trial && page==='map' && <button className="dc-plain" data-playtest-open type="button" aria-haspopup="dialog"
+        aria-expanded={picking} onClick={()=>pick(true)}>{t('试玩跳关','Jump to puzzle')} ↗</button>}
+      {trial?.direct && <span className="dc-trial-label" data-playtest-isolated>{t('单关试玩 · 不计入主线','Single puzzle · no story progress')}</span>}
       <div className="dc-tally">{guide?t('已修复','Restored'):t('设备','Devices')} <strong>{cleared}</strong>{!guide && ' / '+devices.length} <i/> <strong>{run.cu}</strong> CU</div>
       {guide && <guide.Intro lang={lang} sector={sector} onSwitch={()=>saveRun({...run,lang:zh?'en':'zh'})}
         firstTitle={l(get(story[0]!).title)} onStart={page==='map'&&next===story[0]?goNext:undefined}/>}
-      <button className="dc-tool" data-archives onClick={()=>show('archives')}>{t('档案','Archives')}</button>
-      <button className="dc-tool" data-save={save} onClick={()=>show('save')}>{saveLabel[save]}</button>
+      {!trial?.direct && <button className="dc-tool" data-archives onClick={()=>show('archives')}>{t('档案','Archives')}</button>}
+      {trial ? !trial.direct && <button className="dc-tool" data-playtest-progress onClick={()=>show('save')}>
+        {t('临时进度','Session progress')}
+      </button> : <button className="dc-tool" data-save={save} onClick={()=>show('save')}>{saveLabel[save]}</button>}
       <button className="dc-tool" data-audio aria-pressed={audio} onClick={async()=>{
         if(audio){disableAudio();sound(false);return}
         const enabled=await enableAudio()
@@ -174,6 +201,8 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
       }}>{audio?t('声音开','Sound on'):t('声音关','Sound off')}</button>
       <button className="dc-plain" data-lang aria-label={t('切换为英文','Switch to Chinese')} onClick={()=>saveRun({...run,lang:zh?'en':'zh'})}>{t('EN','简中')}</button>
     </header>
+    {trial && picking && page==='map' && <trial.Picker chapters={trial.chapters} lang={lang}
+      onClose={()=>pick(false)} onJump={id=>{pick(false);disableAudio();trial.jump(id,lang)}}/>}
     {message && <div role="alert" className="dc-banner">{l(message)} <button onClick={()=>notify(null)} aria-label={t('关闭','Close')}>×</button></div>}
     {page==='map' && <main className="dc-map-layout" data-guide-map={guide?sector:undefined}>
       <WorldMap lang={lang} nodes={rawNodes} current={run.current} onOpen={enter} />
@@ -211,9 +240,11 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
               lang={lang} audioEnabled={audio && !overlay} disabled={!!track.result} submit={value=>submit(value)} />
           </div>
           {track.result ? <div className="dc-result" data-result={track.result}>
-            <div><b>{track.result==='solved'?t('✓ 设备已恢复','✓ Device restored'):t('≈ 辅助通关','≈ Assisted clear')}</b><p>{l(d.archive)}</p></div>
-            <button className="dc-action" data-ending={next?undefined:true} data-next={next} onClick={goNext}>{next
-              ? t('继续主线','Continue')+' · '+next : l(config.endingLabel)} →</button>
+            <div><b>{trial?.direct?t('✓ 本关验证通过','✓ Puzzle verified'):track.result==='solved'
+              ?t('✓ 设备已恢复','✓ Device restored'):t('≈ 辅助通关','≈ Assisted clear')}</b><p>{l(d.archive)}</p></div>
+            {trial?.direct ? <button className="dc-action" data-playtest-return onClick={home}>{t('返回本章地图','Back to chapter map')} →</button>
+              : <button className="dc-action" data-ending={next?undefined:true} data-next={next} onClick={goNext}>{next
+                ? t('继续主线','Continue')+' · '+next : l(config.endingLabel)} →</button>}
           </div> : <div className="dc-controls">
             <button className="dc-plain" data-undo disabled={!track.cursor} onClick={()=>{
               playCue('undo');saveTrack({...track,cursor:track.cursor-1})
@@ -245,8 +276,10 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
               <button className="dc-plain dc-wide" data-hint onClick={()=>{playCue('hint');saveRun(unlockHint(run))}}>
                 {t('查看提示','Reveal hint')} H{track.hints+1}　·　{fees[track.hints]} CU
               </button> : <button className="dc-plain dc-wide" data-refill onClick={()=>saveRun({...run,cu:1000})}>{t('免费补充算力','Refill compute for free')}</button>
+              : trial?.direct ? null
               : <button className="dc-action dc-wide" data-assist onClick={()=>submit(d.assistDraft?.(draft)??d.solution,'assisted')}>{t('应用 H6 辅助解','Apply H6 solution')}</button>)}
-            <small>{t('重读免费。应用 H6 会标为辅助通关。','Reread for free. Applying H6 marks an assisted clear.')}</small>
+            <small>{trial?.direct?t('提示可免费重读；单关试玩需手动验证。','Reread hints for free. Direct jumps require manual solving.')
+              : t('重读免费。应用 H6 会标为辅助通关。','Reread for free. Applying H6 marks an assisted clear.')}</small>
           </div>
         </aside>
       </div>
@@ -268,7 +301,12 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
           <b>{loadTitle(item.id)}</b><p>{l(item.archive)}</p>
         </section>)}
       </>}
-      {overlay==='save' && <>
+      {overlay==='save' && trial && <>
+        <p>{t('试玩进度仅在当前页面保留，刷新即清空，不会读取或改动任何正式存档。跳关的结果与主线进度分开。',
+          'Playtest progress lasts until refresh and never reads or changes your saves. Direct jumps do not change story progress.')}</p>
+        <button className="dc-plain" data-restart onClick={()=>show('restart')}>{t('重开本章主线','Restart chapter story')}</button>
+      </>}
+      {overlay==='save' && !trial && <>
         {guide && <p data-save-notice>{t('新手版独立保存，不会改动原版。接续旧进度：先在原版导出对应章节的存档，再在这里导入并确认。','This edition saves separately. To continue a classic game, export that chapter in the original edition, then import and confirm it here.')}</p>}
         {others.length>0 && <p><b>{code} · {l(config.name)}</b>　{t('各章独立保存。请切换到对应章节再导入。','Saves are separate. Switch to the matching chapter before importing.')}</p>}
         <p>{t('自动保存在当前浏览器。换电脑、移动文件或清除浏览器数据前，请先导出。','Saved in this browser. Export before moving the file, switching devices or clearing browser data.')}</p>
@@ -285,7 +323,7 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
       {(overlay==='restart' || overlay==='import') && <>
         <p>{overlay==='restart' ? t('要从头开始吗？本章的进度和档案将重置。','Start over? This resets progress and archives for this chapter.')
           : t('导入将替换当前进度。已恢复设备：','Import will replace your current progress. Restored devices: ') + (pending?count(pending):0)+' / '+devices.length}</p>
-        <div className="dc-actions"><button className="dc-plain" onClick={download}>{t('先备份当前进度','Export current progress')}</button>
+        <div className="dc-actions">{!trial && <button className="dc-plain" onClick={download}>{t('先备份当前进度','Export current progress')}</button>}
           <button className="dc-action" data-confirm onClick={()=>replace(overlay==='import'&&pending?pending:start(devices,lang,route))}>{t('确认','Confirm')}</button>
         </div>
       </>}
@@ -313,10 +351,13 @@ export function boot(primary: Chapter, ...alternates: Chapter[]) {
   mountCampaign(primary,alternates)
 }
 
-export function mountCampaign(primary: Chapter, alternates: Chapter[], guide?:Handbook) {
+export function mountCampaign(primary: Chapter, alternates: Chapter[], guide?:Handbook, Picker?:ComponentType<TrialPickerProps>) {
   const chapters = [primary,...alternates].sort((a,b)=>a.route.sector.localeCompare(b.route.sector))
   const root = createRoot(document.getElementById('root')!)
-  async function change(chapter: Chapter, lang: Run['lang'] = 'zh') {
+  // A playtest tab has two independent, ephemeral runs: normal chapter progression and direct jumps.
+  const storyRuns = new Map<Route['sector'], Run>()
+  const jumpRuns = new Map<Route['sector'], Run>()
+  async function change(chapter: Chapter, lang: Run['lang'] = 'zh', target?: string) {
     const { route, devices, name } = chapter
     const others = chapters.filter(c=>c!==chapter)
     if (others.length) {
@@ -324,6 +365,22 @@ export function mountCampaign(primary: Chapter, alternates: Chapter[], guide?:Ha
     }
     document.documentElement.dataset.sector = route.sector
     document.title = '解码协议 · ' + name[0] + ' / PROJECT : DECODE'
+    if (Picker) {
+      const runs = target ? jumpRuns : storyRuns
+      const previous = runs.get(route.sector) ?? start(devices,lang,route)
+      const initial = target ? {...previous,lang,current:target} : {...previous,lang}
+      root.render(<App key={route.sector+':' + (target ?? 'story')} initial={initial} revision={0} blocked={false}
+        note={null} chapter={chapter} others={others} change={change} guide={guide} trial={{
+          Picker, chapters, direct: Boolean(target),
+          remember: value=>{ runs.set(route.sector,value) },
+          map: nextLang=>{ disableAudio(); void change(chapter,nextLang) },
+          jump: (id,nextLang)=>{
+            const destination=chapters.find(candidate=>candidate.devices.some(device=>device.id===id))
+            if (destination) void change(destination,nextLang,id)
+          },
+        }}/>)
+      return
+    }
     root.render(null)
     let initial = start(devices,lang,route)
     let blocked = false

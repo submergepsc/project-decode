@@ -13,15 +13,16 @@ function firstTime(){
   try{return localStorage.getItem(introKey)!=='seen'}catch{return true}
 }
 
-function Intro({lang,sector,firstTitle,onSwitch,onStart}:Locale&{
-  sector:Route['sector']; firstTitle:string; onSwitch:()=>void; onStart:(()=>void)|undefined
+function Intro({lang,sector,firstTitle,onSwitch,onStart,memoryOnly=false}:Locale&{
+  sector:Route['sector']; firstTitle:string; onSwitch:()=>void; onStart:(()=>void)|undefined; memoryOnly?:boolean
 }){
   const t=local(lang)
   const ref=useRef<HTMLDialogElement>(null)
   const opener=useRef<HTMLButtonElement>(null)
-  const [fresh,setFresh]=useState(firstTime)
+  const [fresh,setFresh]=useState(()=>!memoryOnly && firstTime())
   useEffect(()=>{if(fresh&&!ref.current?.open)ref.current?.showModal()},[fresh])
   const dismiss=()=>{
+    if (memoryOnly) return
     dismissed=true
     try{localStorage.setItem(introKey,'seen')}catch{/* Once per page without storage. */}
     setFresh(false)
@@ -51,7 +52,8 @@ function Intro({lang,sector,firstTitle,onSwitch,onStart}:Locale&{
         <p><b>{t('怎么推进','How to proceed')}</b>{t('点地图上的设备，或跟着右侧「主线信号」走。四章只需完成 12 个主线任务，支线可跳过，不必按 P 编号逐个做。','Choose a device on the map or follow Main signal on the right. There are 12 story tasks across four chapters. Side tasks are optional. P numbers are not a checklist.')}</p>
         <p><b>{t('看不懂时','If you get stuck')}</b>{t('每关先看目标，再点「相关知识与小例子」。看例子不花算力，不会打开分级提示。','Read the goal, then open “Basics & example”. It costs no CU and never reveals a hint.')}</p>
       </div>
-      <small>{t('新手版独立存档。接续旧进度：从原版导出，切到对应章，在「本地存档」里导入。','Saves are separate. Export your previous save, then import it under Local save in the matching chapter.')}</small>
+      <small>{memoryOnly?t('本试玩只保留本页临时进度，刷新后清空，不会改动正式存档。','This playtest keeps temporary progress in this page only. Refreshing clears it and never changes your saves.'):
+        t('新手版独立存档。接续旧进度：从原版导出，切到对应章，在「本地存档」里导入。','Saves are separate. Export your previous save, then import it under Local save in the matching chapter.')}</small>
       <footer>
         <button className="dc-plain" data-intro-skip onClick={close}>{fresh?t('跳过，先看地图','Skip to map'):t('关闭','Close')}</button>
         {onStart&&<button className="dc-action" data-intro-start onClick={()=>{close();onStart()}}>
