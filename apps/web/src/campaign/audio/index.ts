@@ -1,3 +1,6 @@
+import { loopRate, renderLoop } from './music.ts'
+import type { MusicScene } from './music.ts'
+
 export type Cue = 'open' | 'hint' | 'error' | 'clear' | 'finale' | 'undo'
 
 type Note = readonly [at: number, hz: number, seconds: number, volume: number]
@@ -16,11 +19,14 @@ interface Engine {
   active: Set<() => void>
   cues: Set<() => void>
   ambient: boolean
+  music?: { scene: MusicScene; stop: (fade?: boolean) => void }
+  buffers: Map<MusicScene, AudioBuffer>
   visibility: () => void
   document: Document
 }
 
 let engine: Engine | undefined
+let musicScene: MusicScene | null | undefined
 const audible = (session: Engine) => engine === session && !session.document.hidden && session.context.state === 'running'
 const floor = 0.0001
 
@@ -65,18 +71,79 @@ function oscillator(session: Engine, hz: number, type: OscillatorType, when: num
 function stopVoices(session: Engine) {
   for (const stop of session.active) stop()
   session.ambient = false
+  session.music = undefined
 }
 
-async function resume(session: Engine): Promise<boolean> {
-  try {
-    if (session.context.state !== 'running') await session.context.resume()
-    if (!audible(session)) return false
+function syncMusic(session: Engine) {
+  if (musicScene === undefined) {
     if (!session.ambient) {
       const time = session.context.currentTime
       oscillator(session, 55, 'sine', time, 0.023)
       oscillator(session, 82.4, 'sine', time, 0.012)
       session.ambient = true
     }
+    return
+  }
+  if (session.music?.scene === musicScene) return
+  session.music?.stop(musicScene !== null)
+  session.music = undefined
+  if (musicScene === null) return
+  let buffer = session.buffers.get(musicScene)
+  if (!buffer) {
+    const samples = renderLoop(musicScene)
+    buffer = session.context.createBuffer(1, samples.length, loopRate)
+    buffer.getChannelData(0).set(samples)
+    session.buffers.set(musicScene, buffer)
+  }
+  const context = session.context, start = context.currentTime
+  const source = context.createBufferSource(), level = context.createGain()
+  source.buffer = buffer
+  source.loop = true
+  level.gain.setValueAtTime(floor, start)
+  level.gain.exponentialRampToValueAtTime(0.20, start + 0.3)
+  source.connect(level).connect(session.output)
+  let live = true
+  function release() {
+    if (!live) return
+    live = false
+    session.active.delete(stopNow)
+    source.onended = null
+    source.disconnect()
+    level.disconnect()
+  }
+  function stopNow() {
+    if (!live) return
+    try { source.stop() } catch { /* Already stopped. */ }
+    release()
+  }
+  function stop(fade?: boolean) {
+    if (!fade) { stopNow(); return }
+    const now = context.currentTime
+    level.gain.cancelScheduledValues(now)
+    level.gain.setTargetAtTime(floor, now, 0.045)
+    source.stop(now + 0.20)
+  }
+  source.onended = release
+  session.active.add(stopNow)
+  try { source.start() } catch (error) { stopNow(); throw error }
+  session.music = { scene: musicScene, stop }
+}
+
+export function setMusicScene(scene: MusicScene | null) {
+  musicScene = scene
+  const session = engine
+  if (!session || !audible(session)) return
+  try { syncMusic(session) } catch { /* A BGM failure must not disable gameplay cues. */ }
+}
+
+export function audioIsEnabled() { return Boolean(engine) }
+
+async function resume(session: Engine): Promise<boolean> {
+  try {
+    if (session.context.state !== 'running') await session.context.resume()
+    if (!audible(session)) return false
+    if (musicScene === undefined) syncMusic(session)
+    else try { syncMusic(session) } catch { /* Preserve cues if playback is unavailable. */ }
     return true
   } catch {
     if (engine === session) disableAudio()
@@ -102,7 +169,7 @@ export async function enableAudio(): Promise<boolean> {
     output.gain.value = 0.55
     output.connect(context.destination)
     const session: Engine = {
-      context, output, active: new Set(), cues: new Set(), ambient: false, document,
+      context, output, active: new Set(), cues: new Set(), ambient: false, buffers: new Map(), document,
       visibility: () => {
         if (engine !== session) return
         if (session.document.hidden) {

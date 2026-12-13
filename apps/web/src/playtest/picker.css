@@ -20,6 +20,8 @@
 [data-playtest] .dc-chain [data-stage=later] {color:#c5dce7;border-color:var(--dc-line)}
 [data-playtest] .dc-chain [data-stage=later]:hover {border-color:var(--dc-a)}
 .dc-playtest-pan {display:none}
+.dc-project-links {display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}
+.dc-project-links a {color:var(--dc-a);text-underline-offset:3px}
 @media(max-width:900px){
   [data-edition=playtest] body {min-width:0}
   [data-playtest]>.dc-bar {height:auto;min-height:58px;flex-wrap:wrap;padding-block:8px}

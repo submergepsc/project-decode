@@ -7,7 +7,7 @@ import { register } from './engine/registry'
 import { edit, fees, historyDepth, reset, restore, settle, start, unlocked, unlockHint, update } from './engine/run'
 import type { Run, Track } from './engine/run'
 import { decodeSave, encodeSave, loadSave, saveGame } from './storage'
-import { disableAudio, enableAudio, playCue } from './audio'
+import { audioIsEnabled, disableAudio, enableAudio, playCue, setMusicScene } from './audio'
 import './shell.css'
 
 interface ChapterSettings {
@@ -73,7 +73,7 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
   const [overlay,show] = useState<Overlay | null>(null)
   const [error,report] = useState<Pair | null>(null)
   const [message,notify] = useState<Pair | null>(note)
-  const [audio,sound] = useState(false)
+  const [audio,sound] = useState(()=>Boolean(trial) && audioIsEnabled())
   const [save,status] = useState<Saving>(blocked ? 'failed' : 'saved')
   const [pending,preview] = useState<Run | null>(null)
   const [epoch,bump] = useState(0)
@@ -100,6 +100,9 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
     if (!overlay) dialog.current?.close()
   },[overlay])
   useEffect(()=>{window.scrollTo(0,0)},[page,run.current])
+  useEffect(()=>{
+    if (trial) setMusicScene(page==='device' && d.id==='P27' ? null : sector)
+  },[trial,page,d.id,sector])
 
   function saveRun(nextRun: Run) {
     if (nextRun === run) return
@@ -168,7 +171,7 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
   function travel(other: Chapter){
     if (save==='busy') return
     if (storage.current.blocked && !window.confirm(t('进度未保存，切换前请先导出。仍要切换吗？','Progress is not saved. Export first. Switch anyway?'))) return
-    disableAudio()
+    if (!trial) disableAudio()
     change(other, lang)
   }
   return <div className="dc-shell" data-sector={sector} data-full={fullEdition || undefined} data-guided={guide?true:undefined} data-playtest={trial?(trial.direct?'jump':'campaign'):undefined}>
@@ -193,7 +196,8 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
       {trial ? !trial.direct && <button className="dc-tool" data-playtest-progress onClick={()=>show('save')}>
         {t('临时进度','Session progress')}
       </button> : <button className="dc-tool" data-save={save} onClick={()=>show('save')}>{saveLabel[save]}</button>}
-      <button className="dc-tool" data-audio aria-pressed={audio} onClick={async()=>{
+      <button className="dc-tool" data-audio aria-pressed={audio}
+        title={trial?t('切换背景音乐与提示音','Toggle background music and sound effects'):undefined} onClick={async()=>{
         if(audio){disableAudio();sound(false);return}
         const enabled=await enableAudio()
         sound(enabled)
@@ -203,7 +207,7 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
       <button className="dc-plain" data-lang aria-label={t('切换为英文','Switch to Chinese')} onClick={()=>saveRun({...run,lang:zh?'en':'zh'})}>{t('EN','简中')}</button>
     </header>
     {trial && picking && page==='map' && <trial.Picker chapters={trial.chapters} lang={lang}
-      onClose={()=>pick(false)} onJump={id=>{pick(false);disableAudio();trial.jump(id,lang)}}/>}
+      onClose={()=>pick(false)} onJump={id=>{pick(false);trial.jump(id,lang)}}/>}
     {message && <div role="alert" className="dc-banner">{l(message)} <button onClick={()=>notify(null)} aria-label={t('关闭','Close')}>×</button></div>}
     {page==='map' && <main className="dc-map-layout" data-guide-map={guide?sector:undefined}>
       {trial && <p className="dc-playtest-pan">{t('左右滑动地图，点亮起的节点即可进入。','Swipe to explore the map, then tap any node.')}</p>}
@@ -222,6 +226,10 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
         </button>
         <p className="dc-sub">{sector==='r04' ? t('四间极限室可独立挑战，不影响主线通关。','All four challenge rooms are optional and independent.')
           : t('虚线连接的是可选支线。完成后可随时重玩。','Dotted routes are optional. Replay any restored device.')}</p>
+        {trial && <nav className="dc-project-links" aria-label={t('项目链接','Project links')}>
+          <a href="https://github.com/submergepsc/project-decode" target="_blank" rel="noopener noreferrer">{t('游戏源码','Source code')}</a>
+          <a href="https://linux.do/" target="_blank" rel="noopener noreferrer">LINUX DO</a>
+        </nav>}
       </aside>
     </main>}
     {page==='device' && <main className="dc-machine" data-device={d.id}>
@@ -375,7 +383,7 @@ export function mountCampaign(primary: Chapter, alternates: Chapter[], guide?:Ha
         note={null} chapter={chapter} others={others} change={change} guide={guide} trial={{
           Picker, chapters, direct: Boolean(target),
           remember: value=>{ runs.set(route.sector,value) },
-          map: nextLang=>{ disableAudio(); void change(chapter,nextLang) },
+          map: nextLang=>{ void change(chapter,nextLang) },
           jump: (id,nextLang)=>{
             const destination=chapters.find(candidate=>candidate.devices.some(device=>device.id===id))
             if (destination) void change(destination,nextLang,id)
