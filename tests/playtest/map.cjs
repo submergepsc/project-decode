@@ -23,12 +23,12 @@ const chapter=id=>+id.slice(1)<=15?'r01':+id.slice(1)<=25?'r02':+id.slice(1)<=35
 const intro='dialog[data-intro][open]'
 const picker='dialog[data-playtest-picker][open]'
 
-function monitor(page) {
+function monitor(page,localOrigin) {
   const errors=[]
   page.setDefaultTimeout(9000)
   page.on('pageerror',e=>errors.push('page: '+e.message))
   page.on('console',msg=>{if(msg.type()==='error')errors.push('console: '+msg.text())})
-  page.on('request',req=>{ if (/^(https?|wss?):/i.test(req.url())) errors.push('external: '+req.url()) })
+  page.on('request',req=>{ if (/^(https?|wss?):/i.test(req.url()) && new URL(req.url()).origin!==localOrigin) errors.push('external: '+req.url()) })
   return errors
 }
 async function audit(page){
@@ -345,10 +345,67 @@ async function legacy(browser){
   } finally { await context.close() }
 }
 
+async function resultNavigation(browser){
+  const local=process.env.DECODE_RESULT_URL?new URL(process.env.DECODE_RESULT_URL):undefined
+  if(local)assert.equal(local.hostname,'127.0.0.1')
+  const context=await browser.newContext({...opts,offline:!local,reducedMotion:'reduce'})
+  try {
+    const page=await context.newPage()
+    const errors=monitor(page,local?.origin)
+    await audit(page)
+    const loc=s=>page.locator(s)
+    const click=s=>loc(s).click()
+    const story='[data-result-story]'
+    const sequential='[data-sequential-next]'
+    const open=id=>click(pick('map-id',id))
+    const visible=id=>loc(pick('device',id)).waitFor()
+    const assist=async()=>{
+      for(let i=0;i<6;i++)await click('[data-hint]')
+      await click('[data-assist]')
+      await loc('[data-result=assisted]').waitFor()
+    }
+    await page.goto(local?.href??file('playtest'))
+    await open('P01')
+    await solve(page,'P01')
+    assert.match(await loc(story).innerText(),/继续主线.*P04/)
+    assert.equal(await loc(sequential).getAttribute('data-sequential-next'),'P02')
+    await click(sequential)
+    await visible('P02')
+    await click('[data-home]')
+    await open('P03')
+    await solve(page,'P03')
+    assert.match(await loc(story).innerText(),/回到主线.*P04/)
+    assert.equal(await loc(sequential).getAttribute('data-sequential-next'),'P04')
+    await click(story)
+    await visible('P04')
+    await click('[data-home]')
+    await open('P15')
+    await assist()
+    assert.equal(await loc(sequential).getAttribute('data-sequential-next'),'P16')
+    await click(sequential)
+    await visible('P16')
+    await click('[data-home]')
+    await click('[data-playtest-open]')
+    await click('[data-playtest-jump=P03]')
+    await solve(page,'P03')
+    await click(sequential)
+    await loc('[data-playtest=jump] [data-device=P04]').waitFor()
+    await click('[data-home]')
+    await click('[data-chapter=r04]')
+    await open('P40')
+    await assist()
+    assert.ok(await loc(sequential).isDisabled())
+    assert.ok(await loc(story).isEnabled())
+    assert.deepEqual(await page.evaluate(()=>window.__trialStorageCalls),[])
+    assert.deepEqual(errors,[])
+    console.log('PASS after-clear navigation: both actions, branch return, chapter boundary, jump isolation, and final level')
+  } finally {await context.close()}
+}
+
 async function main(){
   assert.ok(existsSync(chrome),'Set CHROME_PATH to your Chrome executable')
   const browser=await chromium.launch({headless:true,executablePath:chrome,args:['--mute-audio']})
-  try { await zeroProgressMetro(browser); await phone(browser); await acceptance(browser); await legacy(browser) }
+  try { await resultNavigation(browser); await zeroProgressMetro(browser); await phone(browser); await acceptance(browser); await legacy(browser) }
   finally { await browser.close() }
 }
 main().catch(error=>{console.error(error);process.exitCode=1})

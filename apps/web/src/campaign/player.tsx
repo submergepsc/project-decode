@@ -51,7 +51,10 @@ type Trial = {
   Picker: ComponentType<TrialPickerProps>
   chapters: readonly Chapter[]
   direct: boolean
+  entry: Page
   remember: (run: Run) => void
+  resume: (lang: Run['lang']) => void
+  advance: (id: string, lang: Run['lang']) => void
   jump: (id: string, lang: Run['lang']) => void
   map: (lang: Run['lang']) => void
 }
@@ -76,7 +79,7 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
   const code = sector.toUpperCase()
   const get = (id: string) => devices.find(d=>d.id===id)!
   const [run,setRun] = useState(initial)
-  const [page,setPage] = useState<Page>(trial?.direct ? 'device' : 'map')
+  const [page,setPage] = useState<Page>(trial?.entry ?? 'map')
   const [picking,pick] = useState(false)
   const [overlay,show] = useState<Overlay | null>(null)
   const [error,report] = useState<Pair | null>(null)
@@ -94,6 +97,8 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
   const d=get(run.current), track=run.tracks[d.id]!
   const draft=track.history[track.cursor]!
   const next=story.find(id=>!run.tracks[id]?.best)
+  const ordered=trial?.chapters.flatMap(chapter=>chapter.devices.map(device=>device.id)) ?? []
+  const sequential=ordered[ordered.indexOf(d.id)+1]
   const fullEdition = others.length===3
   const following = fullEdition ? others.find(c=>c.route.sector>sector) : undefined
   // The standalone playtest frees travel without changing tracks, rewards or the official unlock rules.
@@ -192,6 +197,12 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
     busy:t('保存中','Saving'),saved:t('本地存档','Local save'),failed:t('未保存','Save offline'),conflict:t('存档冲突','Save conflict'),
   }
   const goNext = () => next ? enter(next) : ending()
+  function goSequential() {
+    if (!trial || !sequential) return
+    if (trial.direct) trial.jump(sequential,lang)
+    else if (devices.some(device=>device.id===sequential)) enter(sequential)
+    else trial.advance(sequential,lang)
+  }
   const loadTitle = (id:string) => id+'  ·  '+l(get(id).title)
   const cleared=count(run)
   function travel(other: Chapter){
@@ -206,7 +217,7 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
         <path d="M18 1 34 10v16L18 35 2 26V10Z M18 7 28 13v10L18 29 8 23V13Z" fill="currentColor" fillRule="evenodd"/>
         <path d="m18 12 6 3v6l-6 3-6-3v-6Z" fill="currentColor"/>
       </svg><div>PROJECT <b>:</b> DECODE<small>{t('解码协议','NEXUS RESTORATION')}</small></div></div>
-      {page==='device' && <button className="dc-plain" data-home onClick={home}>← {t('返回地图','Map')}</button>}
+      {page==='device' && <button className="dc-plain" data-home data-playtest-return={trial?.direct||undefined} onClick={home}>← {t('返回地图','Map')}</button>}
       {page!=='device' && others.map(other =>
         <button key={other.route.sector} data-chapter={other.route.sector} disabled={save==='busy'}
           className="dc-chapter dc-plain" onClick={()=>travel(other)}>
@@ -284,8 +295,16 @@ function App({ initial, revision, note, blocked, chapter: config, others, change
           {track.result ? <div className="dc-result" data-result={track.result}>
             <div><b>{trial?.direct?t('✓ 本关验证通过','✓ Puzzle verified'):track.result==='solved'
               ?t('✓ 设备已恢复','✓ Device restored'):t('≈ 辅助通关','≈ Assisted clear')}</b><p>{l(d.archive)}</p></div>
-            {trial?.direct ? <button className="dc-action" data-playtest-return onClick={home}>{t('返回本章地图','Back to chapter map')} →</button>
-              : <button className="dc-action" data-ending={next?undefined:true} data-next={next} onClick={goNext}>{next
+            {trial ? <nav className="dc-result-nav" aria-label={t('通关后导航','After-clear navigation')}>
+              <button type="button" className="dc-action" data-result-story data-ending={!trial.direct&&!next?true:undefined}
+                data-next={trial.direct?undefined:next} onClick={()=>trial.direct?trial.resume(lang):goNext()}>
+                {story.includes(d.id)?t('继续主线','Continue story'):t('回到主线','Return to story')}
+                {!trial.direct && next ? ' · '+next : ''} →
+              </button>
+              <button type="button" className="dc-plain" data-sequential-next={sequential??''} disabled={!sequential} onClick={goSequential}>
+                {t('下一关','Next level')}{sequential?' · '+sequential+' →':t(' · 已到最后一关',' · Final level')}
+              </button>
+            </nav> : <button className="dc-action" data-ending={next?undefined:true} data-next={next} onClick={goNext}>{next
                 ? t('继续主线','Continue')+' · '+next : l(config.endingLabel)} →</button>}
           </div> : <div className="dc-controls">
             <button className="dc-plain" data-undo disabled={!track.cursor} onClick={()=>{
@@ -400,7 +419,8 @@ export function mountCampaign(primary: Chapter, alternates: Chapter[], guide?:Ha
   // A playtest tab has two independent, ephemeral runs: normal chapter progression and direct jumps.
   const storyRuns = new Map<Route['sector'], Run>()
   const jumpRuns = new Map<Route['sector'], Run>()
-  async function change(chapter: Chapter, lang: Run['lang'] = 'zh', target?: string) {
+  let campaignChapter = primary
+  async function change(chapter: Chapter, lang: Run['lang'] = 'zh', target?: string, storyEntry?: string | true) {
     const { route, devices, name } = chapter
     const others = chapters.filter(c=>c!==chapter)
     if (others.length) {
@@ -409,13 +429,22 @@ export function mountCampaign(primary: Chapter, alternates: Chapter[], guide?:Ha
     document.documentElement.dataset.sector = route.sector
     document.title = '解码协议 · ' + name[0] + ' / PROJECT : DECODE'
     if (Picker) {
+      if (!target) campaignChapter = chapter
       const runs = target ? jumpRuns : storyRuns
       const previous = runs.get(route.sector) ?? start(devices,lang,route)
-      const initial = target ? {...previous,lang,current:target} : {...previous,lang}
+      const storyTarget = storyEntry===true ? route.story.find(id=>!previous.tracks[id]?.best) : storyEntry
+      const selected = target ?? storyTarget
+      const initial = selected ? {...previous,lang,current:selected} : {...previous,lang}
+      const entry: Page = selected ? 'device' : storyEntry===true ? 'ending' : 'map'
       root.render(<App key={route.sector+':' + (target ?? 'story')} initial={initial} revision={0} blocked={false}
         note={null} chapter={chapter} others={others} change={change} guide={guide} trial={{
-          Picker, chapters, direct: Boolean(target),
+          Picker, chapters, direct: Boolean(target), entry,
           remember: value=>{ runs.set(route.sector,value) },
+          resume: nextLang=>{ void change(campaignChapter,nextLang,undefined,true) },
+          advance: (id,nextLang)=>{
+            const destination=chapters.find(candidate=>candidate.devices.some(device=>device.id===id))
+            if (destination) void change(destination,nextLang,undefined,id)
+          },
           map: nextLang=>{ void change(chapter,nextLang) },
           jump: (id,nextLang)=>{
             const destination=chapters.find(candidate=>candidate.devices.some(device=>device.id===id))

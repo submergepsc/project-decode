@@ -79,6 +79,14 @@ summary:hover {color:var(--dc-a)}
 .dc-result[data-result=assisted] {background:#272340}
 .dc-result[data-result=assisted] b {color:#d7caff}
 .dc-result p {font-size:14px}
+.dc-result:has(.dc-result-nav) {flex-wrap:wrap}
+.dc-result:has(.dc-result-nav)>div {flex:1 1 230px;min-width:0}
+.dc-result-nav {display:flex;flex-wrap:wrap;gap:8px;margin-inline-start:auto}
+.dc-result-nav button {min-height:40px}
+@media(max-width:560px){
+  .dc-result-nav {width:100%;margin-inline-start:0}
+  .dc-result-nav button {flex:1 1 auto}
+}
 .dc-review {margin-top:14px}
 .dc-review input {width:55%;vertical-align:middle;margin-inline-start:20px}
 .dc-review>div {margin-top:14px;padding:18px;background:#091623}
